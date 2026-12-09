@@ -15,8 +15,8 @@ Beyond the product itself, **Webcontrol actively contributes back to the open-so
 
 ***
 
-![webcontrol_wiki](https://github.com/user-attachments/assets/ee6f2412-ba36-4bf1-b9bf-2aaa67f551fb)<br>
-[See Webcontrol Wiki for the program description and information on how to download, install and setup](https://github.com/stadid/webcontrol/wiki)
+[![webcontrol_wiki](https://github.com/user-attachments/assets/ee6f2412-ba36-4bf1-b9bf-2aaa67f551fb)<br>
+See Webcontrol Wiki for the program description and information on how to download, install and setup](https://github.com/stadid/webcontrol/wiki)
 
 ***
 
