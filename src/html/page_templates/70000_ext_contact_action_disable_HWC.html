@@ -1,0 +1,13 @@
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd#result">
+<input type='hidden' name="exec" value="settings">
+<input type='hidden' name="todo" value="extcontactmgmnt">
+<input type='hidden' name="subaction" value="edit_action">
+<input type='hidden' name="input" value="$input_received"> 
+<input type='hidden' name="funcid" value="$funcid_received">
+<input type='hidden' name="save_settings" value="yes">
+<p><input type="checkbox" name="only_off" value="yes"$only_off_selected>&nbsp;&nbsp;<strong>только выключение √¬— (без включени€)</strong><br>
+<small><strong>при замыкании управл€ющего контакта приготовление гор€чей воды выключаетс€. ѕри размыкании управл€ющего контакта никаких действий не производитс€</strong><br>
+<br>
+<img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> если флажок сн€т, то при размыкании управл€ющего контакта будет восстанавлено состо€ние функции приготовлени€ гор€чей воды, в котором она находилась в момент замыкани€ управл€ющего контакта.  ≈сли при восстановлении режима приготовлени€ √¬ был активен один из специальных зональных режимов приготовлени€ √¬ (1x загрузка накопител€, вечеринка и т.д.), то он выключаетс€.</small></p>
+<p style="margin-top:0"><input class="button" type="submit" value="сохранить настройки"$save_disabled></p>
+</form>

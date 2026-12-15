@@ -1,0 +1,11 @@
+# type (r[1-9];w;u),circuit,name,[comment],[QQ],ZZ,PBSB,[ID],field1,part (m/s),datatypes/templates,divider/values,unit,comment
+#,V32,generic boiler behind VR32 address 2 config,,,,,,,,,,,
+*r,,,,,,"B509","0D",,,,,,
+r,,VR32adr2FlowTemp,d.40 TFT_DK,,,,"1800",,,tempsensor,,,flow temperature
+r,,VR32adr2ReturnTemp,d.41 Temp heating return,,,,"9800",,,tempmirrorsensor,,,return temperature
+r,,VR32adr2Statenumber,Statenumber_DK,,,,"AB00",,,UCH,,,status number
+# Current error,,,,,,,,,,,,,
+*r,,,,,,"B503","00",,,,,,
+r,,VR32adr2currenterror,Current errors,,,,01,,,errors,,,
+
+

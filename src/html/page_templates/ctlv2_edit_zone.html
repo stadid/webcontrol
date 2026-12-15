@@ -1,0 +1,56 @@
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd" $form_pageloader_js>
+<input type='hidden' name="exec" value="regulator">
+<input type='hidden' name="todo" value="managetimeprog">
+<input type='hidden' name="subaction" value="savetemp">
+<input type='hidden' name="zone" value="$zone">
+<center>
+<a href="/cgi-bin/webcontrol.cgi?exec=status&todo=managezone&zone=$zone&rnd=$rnd" $link_pageloader_js>управление отопительной зоной</a>
+<h4 style="margin-bottom:0.0rem; margin-top:1.2rem">Отопительная зона $zone<br>$zone_name</h4><a href="/cgi-bin/webcontrol.cgi?exec=regulator&todo=renamezone&zone=$zone&rnd=$rnd" $link_pageloader_js>переименовать</a><br>
+<table style="margin-bottom:0; margin-top:2.1rem">
+<tbody>
+<tr>
+<td style="border-bottom: none">
+<center>
+<small><strong>желаемая температура<br> в ручном режиме</strong></small><br>
+<img src="/i/hand.svg" width="80" height="80"></center>
+<select name='manual_temp'>
+$manual_temp_options</select>
+</td>
+<td style="border-bottom: none">
+<center>
+<small><strong>желаемая<br>ночная температура</strong></small><br>
+<img src="/i/moon.svg" width="80" height="80"></center>
+<select name='night_temp'>
+$night_temp_options</select>
+</td>
+</tr>
+</tbody>
+</table><a name="setwindows"></a>
+<input class="button" type="submit" value="сохранить температуры"$disable_savetemp><br>
+</form>
+<hr style='margin-bottom:1.2rem; margin-top:2.0rem'>
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd#setwindows" onSubmit="if(confirm('ВНИМАНИЕ!\n\nВыбранная температура будет установлена для всех настроенных временных окон всех дней недели.\n\nПродолжить?')){$pageloader_js;}else{return false;}">
+<input type='hidden' name="exec" value="regulator">
+<input type='hidden' name="todo" value="managetimeprog">
+<input type='hidden' name="subaction" value="override_all_windows_temp">
+<input type='hidden' name="zone" value="$zone">
+<table style="margin-bottom:0; margin-top:0; width:60%">
+<tbody>
+<tr>
+<td style="border-bottom: none">
+<center>
+<small><strong>желаемая&nbsp;температура&nbsp;для&nbsp;всех<br>настроенных временных окон</strong></small><br>
+<img src="/i/sun_filled.svg" width="80" height="80">
+<select name="inside_window_temp">
+$day_temp_options</select>
+</td>
+</tr>
+</tbody>
+</table>
+<p><input class="button" type="submit" value="применить ко всем дням недели"></p>
+</center>
+$set_temp_for_all_windows_result
+<h4>Настройка временных окон отопления</h4>
+<p><small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> для каждого дня недели можно создать до 12 временных окон с индивидуально заданной для каждого окна температурой. Вне временных окон поддерживаетcя либо ночная температура, либо отопление отключается (поведение вне временных окон настраивается в регуляторе для соотвествующего контура в пункте меню "Ночной режим"). Для управления временными окнами выберите ниже желаемый день недели.</small><br> 
+$time_windows_html
+<p></p>

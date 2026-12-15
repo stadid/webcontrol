@@ -1,0 +1,10 @@
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd#result">
+<input type='hidden' name="exec" value="settings">
+<input type='hidden' name="todo" value="directparamchange">
+<h4 style="margin-bottom:1.2rem">Прямое изменение параметров</h4>
+<p class='errtext'><small>
+<strong>Производя действия на этой странице Вы БЕЗОГОВОРОЧНО ПРИНИМАЕТЕ НА СЕБЯ ВСЕ РИСКИ, связанные с неправильной установкой того или иного параметра регулятора или теплогенератора.</strong> Программа не контролирует вводимые Вами значения, а только проверяет их формат.<br>
+<br><img src='/i/error.svg' height='12' width='12'>&nbsp;&nbsp;<strong>ВАЖНО!</strong><br>Программа выводит интерфейс записи для всех параметров без исключения, <strong>однако не все параметры доступны на запись</strong>.</small></p>
+<p class='errtext'><small>Набор параметров теплогенератора 1, <strong>которые успешно читаются</strong> зависит от его модели и версии его прошивки.</small></p>
+$edit_param_html
+</form>

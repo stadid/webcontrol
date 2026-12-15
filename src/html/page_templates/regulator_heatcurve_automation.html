@@ -1,0 +1,53 @@
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd" $form_pageloader_js>
+<input type='hidden' name="exec" value="regulator">
+<input type='hidden' name="todo" value="heatcurveautomation">
+<input type='hidden' name="subaction" value="setrunperiod">
+<h4>Смена отопительной кривой по значению уличной температуры</h4>
+<p class='errtext'><small><img src='/i/error.svg' height='12' width='12'>&nbsp;&nbsp;<strong>ВАЖНО!</strong><br>Данная функция носит экспериментальный характер и не является частью функционала регулятора. <strong>Корректность работы данной функции НЕ ГАРАНТИРУЕТСЯ!</strong> Настройка и использование данной функции должно производится только опытными пользователями, осознающими последствия своих действий!</small></p>
+<label>период проверки уличной температуры</label>
+<select name="runperiod"$disable_func_controls>
+$run_period_options
+</select>
+<p><small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> если функция включена, то проверка производится в 10 минут часа, согласно выбранному расписанию</small></p>
+<input class="button" type="submit" value="сохранить"$disable_func_controls>
+</form>
+<hr style="margin-bottom: 2rem; margin-top:2rem">
+<h4>Текущие условия смены кривой</h4>
+<p><small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> ниже приведен список условий для изменения отопительной кривой в зависимости от уличной температуры <strong>T</strong>. Для редактирования и удаления условия выберите номер контура соответствующего условия, предствленный в виде ссылки. Для добавления новых условий используйте соответствующие элементы управления внизу страницы.</small></p>
+<a href="/cgi-bin/webcontrol.cgi?exec=regulator&todo=heatcurveautomation&rnd=$rnd#conditions" $link_pageloader_js>перечитать условия</a><a name="conditions"></a>
+$condition_strings_html
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd#conditions" $form_pageloader_js>
+<input type='hidden' name="exec" value="regulator">
+<input type='hidden' name="todo" value="heatcurveautomation">
+<input type='hidden' name="subaction" value="addconditions">
+<hr style="margin-bottom: 2rem; margin-top:2rem">
+<h4>Добавление условий смены кривой</h4>
+<p><small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> добавление условий смены отопительной кривой проиллюстрировано на схеме, размещенной ниже. Для двух значений кривой и одной уличной температуре при переходе через которую изменяется отопительная кривая необходимо заполнить следующие поля: <strong>кривая 1, T1, кривая 2</strong>. Если необходимо изменять отопительную кривую в трех диапазонах уличной температуры, то необходимо заполнить все поля. Обратите внимание, значение <strong>T2</strong> должно быть больше <strong>T1</strong>.</small></p>
+<p><img src="/i/heatcurve_automation.svg" width="300" height="100"></p>
+<label>кривая 1</label>
+<select name="heatcurve1">
+$heat_curve_1_selection
+</select>
+<label>температура улицы T1</label>
+<select name="t1">
+$outside_temp_1_selection
+</select>
+<label>кривая 2</label>
+<select name="heatcurve2">
+$heat_curve_2_selection
+</select>
+<label>температура улицы T2 (T2 &gt; T1)</label>
+<select name="t2">
+$outside_temp_2_selection
+</select>
+<label>кривая 3</label>
+<select name="heatcurve3">
+$heat_curve_3_selection
+</select>
+<label>контур</label>
+<select name="hcnumber">
+$hc_number_selection
+</select>
+$add_conditions_diag
+<p><input class="button" type="submit" value="добавить"></p>
+</form>

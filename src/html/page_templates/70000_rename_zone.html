@@ -1,0 +1,15 @@
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd" $form_pageloader_js>
+<input type='hidden' name="exec" value="regulator">
+<input type='hidden' name="todo" value="renamezone">
+<input type='hidden' name="subaction" value="setzonename">
+<input type='hidden' name="zone" value="$zone">
+<h4>Смена имени отопительной зоны $zone</h4>
+<fieldset>
+     <p>Имя зоны должно быть не более 10 символов. Допустимы только латинские буквы, цифры и пробел.</p>
+	<label>Имя отопительной зоны $zone</label>
+    <input type="text" value="$current_zone_name" name="newzonename">
+    <p class="errtext">$err_message </p>
+   	<input class="button" type="submit" value="переименовать">
+    <a href="/cgi-bin/webcontrol.cgi?exec=regulator&todo=managetimeprog&zone=$zone&rnd=$rnd" class="float-right" $link_pageloader_js>настройки зоны</a>
+	</fieldset>
+</form>

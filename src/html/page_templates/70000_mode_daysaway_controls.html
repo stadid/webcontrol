@@ -1,0 +1,28 @@
+<table style="margin-bottom:0.5rem; margin-top:0">
+<tbody>
+<tr>
+	<td style="border-bottom: none; width:50%">
+	<strong>Дата начала</strong><br><small>в формате ДД.ММ.ГГГГ</small>
+	<input type="text" name="mode_start_date" value="$reg_date"><br>
+	</td>
+
+	<td style="border-bottom: none; width:50%">
+	<strong>Дата окончания</strong><br><small>в формате ДД.ММ.ГГГГ</small>
+	<input type="text" name="mode_end_date">
+	</td>
+</tr>
+<tr>
+	<td colspan="2" style="border-bottom: none">
+	<label>температура в режиме "отсутствие"</label>
+	<select name="daysawaytemp">
+	$daysaway_temp_options
+	</select>
+	</td>
+</tr>
+</tbody>
+</table>
+$daysaway_err_message
+<p style="margin-top:0"><input class="button" type="submit" value='активировать режим "отсутствие"'></p>
+<input type='hidden' name="subaction" value="enablemode">
+</form>
+

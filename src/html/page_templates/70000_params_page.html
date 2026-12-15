@@ -1,0 +1,17 @@
+<center>
+<p style="margin-bottom: 2.5rem;">время и дата регулятора: $regulator_date_time</p>
+<strong>давление в системе</strong><br>
+<h3 style="margin-bottom:0.6rem"><img src="/i/meter.svg" width="24" height="24"><strong>&nbsp;$system_pressure <small>бар</small>&nbsp;</strong></h3>
+<img src='/i/settings.svg' style='vertical-align:middle' height='20' width='20'>&nbsp;&nbsp;<a href='/cgi-bin/webcontrol.cgi?exec=settings&todo=syspressnotify&rnd=$rnd'>настроить уведомление</a>
+<hr style="margin-bottom: 2rem; margin-top:2rem">
+<p style="margin-bottom:1.0rem"><strong>состояние теплогенератора 1</strong></p>
+<h3 style="margin-bottom:0"><img src="/i/heater.svg" width="20" height="20"><strong>&nbsp;S.$heater_state</strong></h3>
+<p style="margin-bottom:1.3rem"><a href="javascript:alert('$state_code_description');">расшифровать</a></p>
+<small><strong>подающая линия &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; обратная линия</strong></small>
+<h3 style="margin-bottom:0"><strong><img src="/i/temp_up.svg" width="22" height="22" style="vertical-align:middle; margin-bottom:0.5rem"> $forward_line_temp<sup>o</sup>C &nbsp;&nbsp; <img src="/i/temp_down.svg" width="22" height="22" style="vertical-align:middle; margin-bottom:0.5rem"> $return_line_temp<sup>o</sup>C</strong></h3>
+</center>
+<hr style="margin-bottom: 2rem; margin-top:2rem">
+$hc_status_html
+$userparams_html
+$inputs_status_html
+<p><center><a href="/cgi-bin/webcontrol.cgi?exec=params&rnd=$rnd" $link_pageloader_js>обновить страницу параметров</a></center></p>

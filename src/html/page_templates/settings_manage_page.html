@@ -1,0 +1,36 @@
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd#restore" enctype="multipart/form-data" onSubmit="if(confirm('ПОДТВЕРДИТЕ ВОССТАНОВЛЕНИЕ НАСТРОЕК\n\nПри восстановлении ВСЕ данные пользователей будут перезаписаны данными из резервной копии!\n\nЕсли Вы не помните данные для входа или код восстановления пароля, соответствующие данной резервной копии НЕ ПРОИЗВОДИТЕ ПРОЦЕСС ВОССТАНОВЛЕНИЯ, иначе Вы потеряете доступ к устройству!\n\nПосле завершения процесса восстановления настроек необходимо заново авторизоваться в системе.\n\nНастройки в самом регуляторе НЕ БУДУТ ЗАТРОНУТЫ.\n\nЕСЛИ ПАРАМЕТРЫ РАБОТЫ EBUSD БЫЛИ ИЗМЕНЕНЫ - надо их проверить и если требуется - применить.\n\nЕСЛИ ИСПОЛЬЗОВАЛОСЬ VPN СОЕДИНЕНИЕ - то его НЕОБХОДИМО ЗАНОВО ИНИЦИАЛИЗИРОВАТЬ в настройках.\n\nЕСЛИ ИСПОЛЬЗОВАЛОСЬ Wi-Fi СОЕДИНЕНИЕ - то необходимо ЗАНОВО ПОДКЛЮЧИТСЯ к выбранной Wi-Fi сети в настройках.')){return true;}else{return false;}">
+<input type='hidden' name="exec" value="settings">
+<input type='hidden' name="todo" value="managesettings">
+<input type='hidden' name="subaction" value="restoresettings">
+<h4 style="margin-bottom:1.2rem">Управление настройками Webcontrol</h4>
+<p>Обратите внимание, что на данной странице происходит управление настройками самой программы Webcontrol, а не регулятора.</p>
+<h5><strong>Сохранить настройки</strong></h5><a name="restore"></a>
+Сохранение текущих настроек программы Webcontrol в файл *.db</p>
+<p class="errtext"><img src='/i/error.svg' height='12' width='12'>&nbsp;&nbsp;<small><strong>ВАЖНО!</strong><br>
+Настройки программы сохраняются в незашифрованном виде. Необходимо обеспечить безопасность файла настроек! <strong>Обратите внимание,</strong> лицензионный ключ ПО не сохраняется!</small></p>
+<p><a href="/cgi-bin/backup_save_settings.cgi?rnd=$rnd" class="button">сохранить настройки в файл</a></p>
+<hr style="margin-bottom: 2rem; margin-top:2rem">
+<h5><strong>Восстановить настройки</strong></h5>
+Восстановление настроек программы Webcontrol из файла *.db, при этом существующие файлы экспорта параметров регулятора (если присутствуют) будут сохранены.</p>
+<p class="errtext"><img src='/i/error.svg' height='12' width='12'>&nbsp;&nbsp;<small><strong>ВАЖНО!</strong><br>
+Восстановление настроек необходимо производить используя подключение к устройству по кабелю (ethernet соединение), т.к. в процессе восстановления настроек Wi-Fi соединение будет отключено!</small></p>
+<p class="errtext"><small>В случае если загружаемый файл *.db имеет несовместимую структуру данных, это может привести к неработоспособности программы после восстановления настроек. Перед восстановлением настроек рекомендуется подготовиться к процедуре аварийного восстановления <a href="/cgi-bin/webcontrol.cgi?exec=settings&todo=codeupdate&rnd=$rnd">по инструкции</a>.</small></p>
+
+
+<p><input type="file" name="restore_settings"></p>
+$load_diagnostics
+<p><input class="button" type="submit" value="восстановить настройки из файла"></p>
+</form>
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd#reset" onSubmit="if(confirm('ПОДТВЕРДИТЕ СБРОС НАСТРОЕК\n\nПри сбросе настроек ВСЕ настройки программы будут удалены!\n\nТакже будут удалены файлы экспорта настроек регулятора (если они присутствуют).\n\nНастройки в самом регуляторе НЕ БУДУТ ЗАТРОНУТЫ.\n\nПри сбросе настроек ДАННЫЕ ЛИЦЕНЗИИ УДАЛЯЮТСЯ!\n\nWi-Fi соединение БУДЕТ ОТКЛЮЧЕНО!\nVPN соединение БУДЕТ ОТКЛЮЧЕНО!')){return true;}else{return false;}">
+<input type='hidden' name="exec" value="settings">
+<input type='hidden' name="todo" value="managesettings">
+<input type='hidden' name="subaction" value="resetsettings">
+<hr style="margin-bottom: 2rem; margin-top:2rem">
+<h5><strong>Сбросить настройки</strong></h5><a name="reset"></a>
+<p>Сброс всех настроек программы и удаление всех файлов экспорта параметров регулятора (если присутствуют).</p>
+<p class="errtext"><img src='/i/error.svg' height='12' width='12'>&nbsp;&nbsp;<small><strong>ВАЖНО!</strong><br>
+Сброс настроек необходимо производить используя подключение к устройству из локальной сети по кабелю (ethernet соединение), т.к. в процессе сброса настроек Wi-Fi и VPN соединения будут отключены!</small></p>
+<p><small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> при сбросе настроек версия ПО не меняется. Если Вы проводили обновление кода и хотите вернуться к исходной версии ПО, то запустите процедуру аварийного восстановления <a href="/cgi-bin/webcontrol.cgi?exec=settings&todo=codeupdate&rnd=$rnd">по инструкции</a>.</small></p>
+$reset_diagnostics
+<p><input class="button" type="submit" value="сбросить настройки"></p>
+</form>

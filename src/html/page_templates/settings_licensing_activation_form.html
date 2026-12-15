@@ -1,0 +1,10 @@
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd" $form_pageloader_js>
+<input type='hidden' name="exec" value="settings">
+<input type='hidden' name="todo" value="licensing">
+<input type='hidden' name="subaction" value="activatelic">
+<h5><strong>Ввод лицензионного ключа</strong></h5>
+$lic_activate_error
+<input type="text" value="" placeholder="" name="activationkey">
+<p><small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> в случае ошибки активации проверьте подключение к шине E-BUS и возможность чтения параметров регулятора.</small></p>
+<input class="button" type="submit" value="активировать лицензию"> 
+</form>

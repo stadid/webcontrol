@@ -1,0 +1,18 @@
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd">
+<input type='hidden' name="exec" value="regulator">
+<input type='hidden' name="todo" value="saveregulatorparams">
+<input type='hidden' name="subaction" value="runexport">
+<h4 style="margin-bottom:1.2rem">Сохранение параметров регулятора</h4>
+<p>Можно сохраненить все доступные параметры регулятора с их значениями в текстовый файл и хранить не более $max_export_param_files таких файлов. Для скачивания файла щелкните по его названию. Для удаления - отметьте галочкой и нажмите кнопку удалить.</p>
+$export_started
+<p><input class="button" type="submit" value="запустить процесс сохранения параметров" $disable_button></p>
+<p><small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> процесс сохранения всех параметров в файл может занимать значительное время. При запуске сохранения, файл появляется в списке ниже, и по завершению становится доступным для скачивания. Процесс нельзя запустить если достигнуто максимальное количество хранимых файлов. Сначала необходимо удалить один из файлов экспорта.</small></p>
+</form>
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd">
+<input type='hidden' name="exec" value="regulator">
+<input type='hidden' name="todo" value="saveregulatorparams">
+<input type='hidden' name="subaction" value="deletefiles">
+<h4>Список файлов экспорта ($number_of_export_files из $max_export_param_files)</h4>
+$export_files_list
+<p style="margin-top:1.8rem"><input class="button" type="submit" value="удалить"><a href="/cgi-bin/webcontrol.cgi?exec=regulator&todo=saveregulatorparams&rnd=$rnd" class="float-right">обновить список файлов</a></p>
+</form>

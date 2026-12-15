@@ -1,0 +1,17 @@
+<svg width="32" height="32" xmlns="http://www.w3.org/2000/svg" fill="none">
+
+ <g>
+  <title>Layer 1</title>
+  <g id="svg_11">
+   <path stroke-width="1.2" id="svg_1" stroke="#000000" d="m16.06222,22.18707c-3.34076,0 -6.05868,-2.69154 -6.05868,-5.99986c0,-3.30832 2.71792,-5.99986 6.05868,-5.99986c3.34076,0 6.05868,2.69154 6.05868,5.99986c0,3.30832 -2.71792,5.99986 -6.05868,5.99986z"/>
+   <path stroke-width="1.2" id="svg_2" stroke-linecap="round" stroke="#000000" d="m16.06222,3.4375l0,2.99993"/>
+   <path stroke-width="1.2" id="svg_3" stroke-linecap="round" stroke="#000000" d="m28.93691,16.18721l-3.02934,0"/>
+   <path stroke-width="1.2" id="svg_4" stroke-linecap="round" stroke="#000000" d="m6.21686,16.18721l-3.02934,0"/>
+   <path stroke-width="1.2" id="svg_5" stroke-linecap="round" stroke="#000000" d="m16.06222,25.93698l0,2.99993"/>
+   <path stroke-width="1.2" id="svg_6" stroke-linecap="round" stroke="#000000" d="m22.87823,9.43737l2.27201,-2.24995"/>
+   <path stroke-width="1.2" id="svg_7" stroke-linecap="round" stroke="#000000" d="m6.9742,25.187l2.27201,-2.24995"/>
+   <path stroke-width="1.2" id="svg_8" stroke-linecap="round" stroke="#000000" d="m6.9742,7.18742l2.27201,2.24995"/>
+   <path stroke-width="1.2" id="svg_9" stroke-linecap="round" stroke="#000000" d="m22.87823,22.93705l2.27201,2.24995"/>
+  </g>
+ </g>
+</svg>

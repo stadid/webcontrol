@@ -1,0 +1,1343 @@
+# type (r[1-9];w;u),circuit,name,[comment],[QQ],ZZ,PBSB,[ID],field1,part (m/s),datatypes/templates,divider/values,unit,comment,field2,part (m/s),datatypes/templates,divider/values,unit,comment,field3,part (m/s),datatypes/templates,divider/values,unit,comment
+#,,72000, sensoCOMFORT VRC 720,,,,,,,,,,
+# ##### General #####,,,,,,,,,,,,,
+*r,,,,,,B524,02000000,,,IGN:4,,,
+*w,,,,,,B524,02010000,,,,,,
+r,,HwcBivalencePoint,,,,,0100,,,tempv,,,Bivalence point hot water heating
+r;w,,ContinousHeating,continous heating,,,,0200,,,tempv,,,"-26=off, when the outside temperature falls below this threshold temperature the continuous heating function is started (off <=> function is disabled)"
+r;w,,FrostOverrideTime,frost delay time,,,,0300,,,hoursum2,,,delay before frost protection is activated
+r,,xUnknown04,,,,,0400,,,HEX:*,,,
+r;w,,GlobalSystemOff,Global System OFF,,,,0700,,,yesno,,,For switching system off
+r,,xUnknown08,,,,,0800,,,HEX:*,,,
+r;w,,HcAutoCoolingEnabled,,,,,0900,,,onoff,,,automatic cooling
+r;w,,HwcParallelLoading,hwc parallel loading,,,,0A00,,,onoff,,,heating and hot water parallel
+r,,xUnknown0B,,,,,0B00,,,HEX:*,,,
+r;w,,MaxRoomHumidity,max room humidity,,,,0E00,,,UIN,,,maximum room humidity
+r,,HybridManager,,,,,0F00,,,UCH,0=Trivalence (tariff based);1=Bivalence (Outside temperature based),,Tri/Bi-valence manager
+r,,TariffAuxHeater,,,,,1000,,,UIN,, ,Secondary heater tariff value
+*r,,,,,,B524,,,,,,,,,,,,,,,,,,,,,,,,,
+r,,TariffPrimHeaterLow,,,,,020000001100,tariff type,,UCH,, ,Tariff levels,ignore,,IGN:3,,,,low tariff,,UIN,,,Primary heater low tariff value 
+*r,,,,,,B524,02000000,,,IGN:4,,,
+*w,,,,,,B524,02010000,,,,,,
+r,,TariffPrimHeaterNormal,,,,,1200,,,UIN,, ,Primary heater normal tariff value
+r,,xUnknown13,,,,,1300,,,HEX:*,,,
+r;w,,AdaptHeatCurve,adaptive heat curve,,,,1400,,,yesno,,,automatic correction of configured heat curve
+r,,xUnknown15,,,,,1500,,,HEX:*,,,
+r;w,,HwcMaxChargeTime,maximale hot water charging time,,,,1700,,,minutes2,,,maximum cylinder charging time
+r;w,,HwcLockTime,hwc lock time,,,,1800,,,minutes2,,,Lock time hot water current
+r;w,,SolarFlowRateQuantity,,,,,1900,,,EXP,,l/min,preset flow rate solar circuit for solar yield calculation
+r;w,,PumpAdditionalTime,pump additional time,,,,1B00,,,minutes2,,,chargepump additional operationtime
+r,,xUnknown1B,,,,,1C00,,,HEX:*,,,
+r,,xUnknown1D,,,,,1E00,,,HEX:*,,,
+r;w,,HcAlternativePoint,,,,,2200,,,tempv,,,exclusively alternate heating below alternative point (-21=off)
+r;w,,HcBivalencePoint,,,,,2300,,,tempv,,,Bivalence point heating
+r;w,,BackupBoiler,,,,,2400,,,backmode2,,,Function of back-up boiler (Off/Hc/Hwc/Hc+Hwc)
+r,,xUnknown25,,,,,2500,,,HEX:*,,,
+r,,HcEmergencyTemperature,,,,,2600,,,tempv,,,Emergency operation temperature
+r;w,,HwcChargeHysteresis,hysteresis cylinder charge,,,,2700,,,calibrationv,,,hysteris storage tank loading
+r;w,,HwcChargeOffset,offset cylinder charge,,,,2900,,,calibrationv,,,storage tank loading
+r;w,,HwcLegionellaTime,,,,,2A00,,,HTI,,,Time hot water legionella run is scheduled (when HwcLegionellaDay is not 0)
+r;w,,HwcLegionellaDay,,,,,2B00,,,daysel2,,,Day hot water legionella run is scheduled
+r;w,,MaintenanceDate,next maintenance,,,,2C00,,,date,,,date next maintenance
+r;w,,OffsetOutsideTemp,,,,,2D00,,,tempv,,K,Offset outside temperature (used to determined DisplayedOutsideTemp)
+r;w,,FM5Config,,,,,2F00,,,UIN,,,FM5 VR71 module configuration (possible range 1-12 for VRC720 and FM5 used values are 1 2 3 6)
+r,,xUnknown31,,,,,3100,,,HEX:*,,,
+r;w,,Date,date,,,,3400,,,date,,,current date
+r;w,,Time,time,,,,3500,,,HTI,,,current time
+r;w,,HydraulicScheme,system schema,,,,3600,,,UIN,,,system scheme
+r;w,,CoolingOutsideTempThreshold,,,,,3800,,,tempv,,,Activate Cooling when average outside temperature exceeds threshold
+r,,WaterPressure,water pressure,,,,3900,,,pressv,,,water pressure
+r,,DewPointOffset,,,,,3A00,,,tempv,,,Subtract from z1RoomTemp to get dew point
+r,,xUnknown3C,,,,,3C00,,,HEX:*,,,
+r;w,,SolarYieldTotal,total solar yield,,,,3D00,,,energy4,,,solar yield total
+r;w,,YieldTotal,total environmental yield,,,,3E00,,,energy4,,,envrionment yield total
+r;w,,ESCOBlockFunction,,,,,4500,,,escomode,,,Function to deactivate when Energy Supply Company sends a blocking signal
+r;w,,HwcMaxFlowTempDesired,hwc max flow temp desired,,,,4600,,,tempv,,,maximum flow temperature setpoint of Hwc
+r,,xUnknown47,,,,,4700,,,HEX:*,,,
+r,,xUnknown48,,,,,4800,,,HEX:*,,,0100 before SWW run/0300 during SWW run
+r,,xUnknown4A,,,,,4A00,,,HEX:*,,,
+r,,SystemFlowTemp,system flow temp,,,,4B00,,,tempv,,,system flow temperature
+r;w,,MultiRelaySetting,multifunction relay setting,,,,4D00,,,mamode,,,
+r;w,,PrFuelSumHcThisMonth,this months fuel consumption heating,,,,4E00,,,energy4,,,current month fuel consumption heating
+r;w,,PrEnergySumHcThisMonth,this months energy consumption heating,,,,4F00,,,energy4,,,current month electricity consumption heating
+r;w,,PrEnergySumHwcThisMonth,this months energy consumption hot water,,,,5000,,,energy4,,,current month electricity consumption hot water
+r;w,,PrFuelSumHwcThisMonth,this months fuel consumption hot water,,,,5100,,,energy4,,,Current Month fuel consumption hot water
+r;w,,PrFuelSumHcLastMonth,last months fuel consumption heating,,,,5200,,,energy4,,,last month fuel consumption heating
+r;w,,PrEnergySumHcLastMonth,last months energy consumption heating,,,,5300,,,energy4,,,last month electricity consumption heating
+r;w,,PrEnergySumHwcLastMonth,last months energy consumption hot water,,,,5400,,,energy4,,,last month electricity consumption hot water
+r;w,,PrFuelSumHwcLastMonth,last months fuel consumption hot water,,,,5500,,,energy4,,,last month fuel consumption hot water
+r;w,,PrFuelSumHc,total fuel consumption heating,,,,5600,,,energy4,,,total year fuel consumption heating
+r;w,,PrEnergySumHc,total energy consumption heating,,,,5700,,,energy4,,,total year electricity consumption heating
+r;w,,PrEnergySumHwc,total energy consumption hot water,,,,5800,,,energy4,,,total year electricity consumption hot water
+r;w,,PrFuelSumHwc,total fuel consumption hot water,,,,5900,,,energy4,,,total year fuel consumption hot water
+r;w,,PrEnergySum,total energy consumption,,,,5C00,,,energy4,,,total year electricity consumption
+r;w,,PrFuelSum,total fuel consumption,,,,5D00,,,energy4,,,total year fuel consumption
+r,,xUnknown60,,,,,6000,,,HEX:*,,,
+r,,xUnknown61,,,,,6100,,,HEX:*,,,
+r,,xUnknown65,,,,,6500,,,HEX:*,,,
+r;w,,xUnknown67,(VR70 konfig 1),,,,6700,,,tempv,,,
+r;w,,xUnknown68,(VR70 konfig 1),,,,6800,,,tempv,,,
+r;w,,MultiInputSetting,multifunction input configuration,,,,6A00,,,UIN,0=not connected;1=1x circulation;2=photovoltaics;3=Ext.Cooling,,
+r;w,,Installer1,installer name 1,,,,6C00,,,STR:*,,,installer's name
+r;w,,Installer2,installer name 2,,,,6D00,,,STR:*,,,installer's name
+r;w,,PhoneNumber1,phone number 1,,,,6F00,,,STR:*,,,installer's telephone number
+r;w,,PhoneNumber2,phone number 2,,,,7000,,,STR:*,,,installer's telephone number
+r,,DisplayedOutsideTemp,outside temperature,,,,7300,,,tempv,,,outside temperature
+r,,xUnknown75,,,,,7500,,,HEX:*,,,
+r;w,,KeyCodeforConfigMenu,code for installer menu,,,,7600,,,UIN,,,000-999; code for the installer's menues
+r,,xUnknown77,,,,,7700,,,HEX:*,,,
+r,,xUnknown7E,,,,,7E00,,,HEX:*,,,
+r,,xUnknown80,,,,,8000,,,HEX:*,,,
+r,,xUnknown81,,,,,8100,,,HEX:*,,,
+r;w,,xUnknown85,(constant 0/inf),,,,8500,,,tempv,,,
+r,,xUnknown86,,,,,8600,,,HEX:*,,,
+r,,xUnknown89,,,,,8900,,,HEX:*,,,
+r,,xUnknown8A,,,,,8A00,,,HEX:*,,,
+r,,xUnknown8B,,,,,8B00,,,HEX:*,,,
+r,,xUnknown8C,,,,,8C00,,,HEX:*,,,
+r,,xUnknown8D,,,,,8D00,,,HEX:*,,,
+r,,xUnknown8E,,,,,8E00,,,HEX:*,,,
+r,,xUnknown8F,,,,,8F00,,,HEX:*,,,
+r;w,,OutsideTempAvg,average outside temperature,,,,9500,,,tempv,,,rounded average outsidetemperature (updated every 3h)
+r,,MaintenanceDue,maintenance due,,,,9600,,,yesno,,,shows whether maintenance is due
+r,,xUnknown97,,,,,9700,,,HEX:*,,,
+r,,xUnknown98,,,,,9800,,,HEX:*,,,
+r,,GreenIQ,,,,,9A00,,,onoff,,,Green IQ mode on thermostat
+r,,xUnknown9B,,,,,9B00,,,HEX:*,,,
+r,,HwcStorageTempTop,hwc storage temperature top,,,,9D00,,,tempv,,,temperature sensor HWC storage top
+r,,HwcStorageTempBottom, storage temperature bottom,,,,9E00,,,tempv,,,temperature sensor HWC storage bottom
+r,,HcStorageTempTop,hc storage temperature top,,,,9F00,,,tempv,,,temperature sensor HW storage top
+r,,HcStorageTempBottom,hc storage temperature bottom,,,,A000,,,tempv,,,temperature sensor HW storage bottom
+r,,xUnknownA1,,,,,A100,,,HEX:*,,,
+r;w,,HwcCylinderOffset,Offset cylinder charge,,,,A200,,,calibrationv,,,Offset storage tank loading. Offset
+r,,xUnknownA5,,,,,A500,,,HEX:*,,,
+r,,xUnknownAB,,,,,AB00,,,HEX:*,,,
+r,,xUnknownAF,,,,,AF00,,,HEX:*,,,
+r,,xUnknownB0,,,,,B000,,,HEX:*,,,
+r,,xUnknownB1,,,,,B100,,,HEX:*,,,
+r,,xUnknownB2,,,,,B200,,,HEX:*,,,
+r,,xUnknownB3,,,,,B300,,,HEX:*,,,
+r,,xUnknownB5,,,,,B500,,,HEX:*,,,
+r,,xUnknownB6,,,,,B600,,,HEX:*,,,
+r,,xUnknownB8,,,,,B800,,,HEX:*,,,
+r,,xUnknownB9,,,,,B900,,,HEX:*,,,
+r,,xUnknownBA,,,,,BA00,,,HEX:*,,,
+r,,xUnknownBB,,,,,BB00,,,HEX:*,,,
+r,,xUnknownBC,,,,,BC00,,,HEX:*,,,
+r,,xUnknownBD,,,,,BD00,,,HEX:*,,,
+r,,xUnknownBF,,,,,BF00,,,HEX:*,,,
+r,,xUnknownC0,,,,,C000,,,HEX:*,,,
+r,,xUnknownC1,,,,,C100,,,HEX:*,,,
+r,,xUnknownC2,,,,,C200,,,HEX:*,,,
+r,,xUnknownC3,,,,,C300,,,HEX:*,,,
+r,,xUnknownC4,,,,,C400,,,HEX:*,,,
+r,,xUnknownC5,,,,,C500,,,HEX:*,,,
+r,,xUnknownC6,,,,,C600,,,HEX:*,,,
+r,,xUnknownC7,,,,,C700,,,HEX:*,,,
+r,,xUnknownC8,,,,,C800,,,HEX:*,,,
+r,,xUnknownC9,,,,,C900,,,HEX:*,,,
+r,,xUnknownCA,,,,,CA00,,,HEX:*,,,
+r,,xUnknownCB,,,,,CB00,,,HEX:*,,,
+r,,xUnknownCC,,,,,CC00,,,HEX:*,,,
+r,,xUnknownCD,,,,,CD00,,,HEX:*,,,
+r,,xUnknownCE,,,,,CE00,,,HEX:*,,,
+r,,xUnknownCF,,,,,CF00,,,HEX:*,,,
+r,,xUnknownD0,,,,,D000,,,HEX:*,,,
+r,,xUnknownD1,,,,,D100,,,HEX:*,,,
+r,,xUnknownD2,,,,,D200,,,HEX:*,,,
+r,,xUnknownD3,,,,,D300,,,HEX:*,,,
+r,,xUnknownD4,,,,,D400,,,HEX:*,,,
+r,,xUnknownD5,,,,,D500,,,HEX:*,,,
+r,,xUnknownD6,,,,,D600,,,HEX:*,,,
+r,,xUnknownD7,,,,,D700,,,HEX:*,,,
+r,,xUnknownD8,,,,,D800,,,HEX:*,,,
+r,,xUnknownD9,,,,,D900,,,HEX:*,,,
+r,,xUnknownDA,,,,,DA00,,,HEX:*,,,
+r,,xUnknownDB,,,,,DB00,,,HEX:*,,,
+r,,xUnknownDD,,,,,DD00,,,HEX:*,,,
+r,,xUnknownDE,,,,,DE00,,,HEX:*,,,
+r,,xUnknownDF,,,,,DF00,,,HEX:*,,,
+r,,xUnknownE0,,,,,E000,,,HEX:*,,,
+r,,xUnknownE3,,,,,E300,,,HEX:*,,,
+r,,xUnknownE4,,,,,E400,,,HEX:*,,,
+r,,xUnknownE5,,,,,E500,,,HEX:*,,,
+r,,xUnknownE6,,,,,E600,,,HEX:*,,,
+r,,xUnknownE7,,,,,E700,,,HEX:*,,,
+r,,xUnknownE8,,,,,E800,,,HEX:*,,,
+r,,xUnknownE9,,,,,E900,,,HEX:*,,,
+r,,xUnknownEA,,,,,EA00,,,HEX:*,,,
+r,,xUnknownEB,,,,,EB00,,,HEX:*,,,
+r,,xUnknownEC,,,,,EC00,,,HEX:*,,,
+r,,xUnknownED,,,,,ED00,,,HEX:*,,,
+r,,xUnknownEE,,,,,EE00,,,HEX:*,,,
+r,,xUnknownEF,(konstant 20),,,,EF00,,,EXP,,,
+r,,xUnknownF0,,,,,F000,,,HEX:*,,,
+r,,xUnknownF1,,,,,F100,,,HEX:*,,,
+r,,xUnknownF2,,,,,F200,,,HEX:*,,,
+r,,xUnknownF3,,,,,F300,,,HEX:*,,,
+r,,xUnknownF4,,,,,F400,,,HEX:*,,,
+r,,xUnknownF5,,,,,F500,,,HEX:*,,,
+r,,xUnknownF6,(konstant 15),,,,F600,,,EXP,,,
+r,,xUnknownF7,,,,,F700,,,HEX:*,,,
+r,,xUnknownF8,,,,,F800,,,HEX:*,,,
+r,,xUnknownF9,,,,,F900,,,HEX:*,,,
+r,,xUnknownFA,,,,,FA00,,,HEX:*,,,
+r,,xUnknownFB,(konstant 10),,,,FB00,,,EXP,,,
+r,,xUnknownFC,(konstant 62),,,,FC00,,,EXP,,,
+r,,xUnknownFE,(konstant 13),,,,FE00,,,EXP,,,
+r,,xUnknownFF,(konstant 25),,,,FF00,,,EXP,,,
+# ##### hot water circuit #####,,,,,,,,,,,,,
+*r,,,,,,B524,02000100,,,IGN:4,,,
+*w,,,,,,B524,02010100,,,,,,
+r;w,,HwcEnabled,,,,,0100,,,yesno,,,Indicates if Hwc is enabled/disabled
+r,,HwcCircPumpStatus,,,,,0200,,,onoff,,,Hwc circulation pump status (also turns on during a legionella run)
+r;w,,HwcOpMode,HwcOpMode,,,,0300,,,opmode2,,,Planning mode of Hwc
+r;w,,HwcTempDesired,Desired Temperature Warm Water Circuit,,,,0400,,,tempv,,,setpoint of domestic hot water circuit
+r,,HwcStorageTemp,HwcStorageTemp,,,,0500,,,tempv,,,current hot water storage temperature
+r,,HwcReheatingActive,,,,,0600,,,yesno,,,Indicates ongoing hot/legionella water run
+r,,HwcUnknown07,,,,,0700,,,HEX:*,,,
+r,,HwcFlowTemp,HwcFlowTemp,,,,0800,,,tempv,,,desired flow temp for Hwc
+r;w,,HwcHolidayStartDate,,,,,0900,,,hfrom,,,start date of holidays
+r;w,,HwcHolidayEndDate,,,,,0A00,,,hto,,,end date of holidays
+r;w,,HwcSFMode,HwcSFMode,,,,0D00,,,sfmode,,,valid are at least:auto/onedayaway/load
+r,,HwcUnknown0E,,,,,0E00,,,HEX:*,,,
+r,,HwcStatus,,,,,0F00,,,zoneStatus,,,
+r;w,,HwcHolidayStartTime,,,,,1000,,,HTI,,,
+r;w,,HwcHolidayEndTime,,,,,1100,,,HTI,,,
+r,,HwcUnknown12,,,,,1200,,,HEX:*,,,
+r,,HwcUnknown13,,,,,1300,,,HEX:*,,,
+# ##### heating circuit 1 #####,,,,,,,,,,,,,
+*r,,,,,,B524,02000200,,,IGN:4,,,
+*w,,,,,,B524,02010200,,,,,,
+r,,Hc1Unknown00,,,,,0000,,,HEX:*,,,
+r,,Hc1Unknown01,,,,,0100,,,HEX:*,,,
+r,,Hc1CircuitType,CircuitType Heating Circuit 1,,,,0200,,,mctype;IGN:1,,,
+r;w,,Hc1DesiredReturnTemp,target return temperature Hc1,,,,0400,,,tempv,,,temperature for the increase in return circuit (default 30)
+r;w,,Hc1DewPointMonitoring,,,,,0500,,,onoff,,,Dew point monitoring enable/disable for Hc1
+r;w,,Hc1CoolingEnabled,,,,,0600,,,onoff,,,Cooling function enable/disable for Hc1
+r,,Hc1ActualFlowTempDesired,Actual Desired Flow Temperature Heating Circuit 1,,,,0700,,,tempv,,,current flow temperature setpoint of Hc1
+r,,Hc1FlowTemp,Flow Temperature Heating Circuit 1,,,,0800,,,tempv,,,current flow temperature of Hc1
+r,,Hc1Unknown09,(konstant 60),,,,0900,,,HEX:*,,,
+r;w,,Hc1DewPointOffset,Hc1 Temperature offset from dew point,,,,0A00,,,tempv,,,Dew point temperature margin for Hc1
+r;w,,Hc1ExcessTemp,ExcessTemp Heating Circuit 1,,,,0B00,,,calibrationv,,,excess temperature of Hc1 (flow temperature's setpoint is increased by this value to keep the mixing valve in its control range)
+r;w,,Hc1DesiredTemp,Desired Temperature Heating Circuit 1,,,,0C00,,,tempv,,,
+r;w,,Hc1DesiredSetbackTemp,,,,,0D00,,,tempv,,,target setback temperature Hc1 (fixed circuit type)
+r;w,,Hc1SetBackMode,,,,,0E00,,,offmode2,,,operation of Hc1 during the setback time
+r;w,,Hc1HeatCurve,Heatcurve Heating Circuit 1,,,,0F00,,,EXP,,,heating curve of Hc1
+r;w,,Hc1MaxHeatingFlowTempDesired,MaxFlowTempDesired Heating Circuit 1,,,,1000,,,tempv,,,maximum heating flow temperature setpoint (end emphasis) of Hc1
+r;w,,Hc1MinCoolingFlowTempDesired,,,,,1100,,,tempv,,,minimum cooling flow temperature setpoint of Hc1 
+r;w,,Hc1MinHeatingFlowTempDesired,MinFlowTempDesired Heating Circuit 1,,,,1200,,,tempv,,,minimum heating flow temperature setpoint (end emphasis) of Hc1
+r,,Hc1Unknown13,,,,,1300,,,HEX:*,,,
+r;w,,Hc1SummerTempLimit,Switch off temperature threshold Heating Circuit 1,,,,1400,,,tempv,,,if outside temperature > summer limit => heating is OFF;applies to comfort and night setback setpoint
+r;w,,Hc1RoomTempMod,,,,,1500,,,rcmode2,,,room temperature modulation of Hc1
+r,,Hc1Unknown16,,,,,1600,,,HEX:*,,,
+r,,Hc1Unknown17,,,,,1700,,,HEX:*,,,
+r,,Hc1Unknown18,,,,,1800,,,HEX:*,,,
+r,,Hc1ExtHeatDemand,,,,,1900,,,onoff,,,indicator of external heat demand for Hc1
+r,,Hc1MixerPosition,Mixer Position Heating Circuit 1,,,,1A00,,,EXP,,,"position of mixer for Hc1 (<0 closing, >0 opening)"
+r,,Hc1Status,Status Heating Circuit 1,,,,1B00,,,UCH,,,status of Hc1
+r,,Hc1HeatCurveAdaption,Adaptive Heatcurve Heating Circuit 1,,,,1C00,,,EXP,,,adaption applied to heating curve of Hc1
+r,,Hc1Unknown1D,,,,,1D00,,,HEX:*,,,
+r,,Hc1PumpStatus,PumpStatus Heating Circuit 1,,,,1E00,,,onoff,,,pump status of Hc1
+r,,Hc1Unknown1F,,,,,1F00,,,HEX:*,,,
+r,,Hc1Unknown20,,,,,2000,,,HEX:*,,,
+# ##### heating circuit 2 #####,,,,,,,,,,,,,
+*r,,,,,,B524,02000201,,,IGN:4,,,
+*w,,,,,,B524,02010201,,,,,,
+r,,Hc2Unknown00,,,,,0000,,,HEX:*,,,
+r,,Hc2Unknown01,,,,,0100,,,HEX:*,,,
+r,,Hc2CircuitType,CircuitType Heating Circuit 2,,,,0200,,,mctype;IGN:1,,,
+r;w,,Hc2DesiredReturnTemp,target return temperature Hc2,,,,0400,,,tempv,,,temperature for the increase in return circuit (default 30)
+r;w,,Hc2DewPointMonitoring,,,,,0500,,,onoff,,,Dew point monitoring enable/disable for Hc2
+r;w,,Hc2CoolingEnabled,,,,,0600,,,onoff,,,Cooling function enable/disable for Hc2
+r,,Hc2ActualFlowTempDesired,Actual Desired Flow Temperature Heating Circuit 2,,,,0700,,,tempv,,,current flow temperature setpoint of Hc2
+r,,Hc2FlowTemp,Flow Temperature Heating Circuit 2,,,,0800,,,tempv,,,current flow temperature of Hc2
+r,,Hc2Unknown09,(konstant 60),,,,0900,,,HEX:*,,,
+r;w,,Hc2DewPointOffset,Hc2 Temperature offset from dew point,,,,0A00,,,tempv,,,Dew point temperature margin for Hc2
+r;w,,Hc2ExcessTemp,ExcessTemp Heating Circuit 2,,,,0B00,,,calibrationv,,,excess temperature of Hc2 (flow temperature's setpoint is increased by this value to keep the mixing valve in its control range)
+r;w,,Hc2DesiredTemp,Desired Temperature Heating Circuit 2,,,,0C00,,,tempv,,,
+r;w,,Hc2DesiredSetbackTemp,,,,,0D00,,,tempv,,,target setback temperature Hc2 (fixed circuit type)
+r;w,,Hc2SetBackMode,,,,,0E00,,,offmode2,,,operation of Hc2 during the setback time
+r;w,,Hc2HeatCurve,Heatcurve Heating Circuit 2,,,,0F00,,,EXP,,,heating curve of Hc2
+r;w,,Hc2MaxHeatingFlowTempDesired,MaxFlowTempDesired Heating Circuit 2,,,,1000,,,tempv,,,maximum heating flow temperature setpoint (end emphasis) of Hc2
+r;w,,Hc2MinCoolingFlowTempDesired,,,,,1100,,,tempv,,,minimum cooling flow temperature setpoint of Hc2 
+r;w,,Hc2MinHeatingFlowTempDesired,MinFlowTempDesired Heating Circuit 2,,,,1200,,,tempv,,,minimum heating flow temperature setpoint (end emphasis) of Hc2
+r,,Hc2Unknown13,,,,,1300,,,HEX:*,,,
+r;w,,Hc2SummerTempLimit,Switch off temperature threshold Heating Circuit 2,,,,1400,,,tempv,,,if outside temperature > summer limit => heating is OFF;applies to comfort and night setback setpoint
+r;w,,Hc2RoomTempMod,,,,,1500,,,rcmode2,,,room temperature modulation of Hc2
+r,,Hc2Unknown16,,,,,1600,,,HEX:*,,,
+r,,Hc2Unknown17,,,,,1700,,,HEX:*,,,
+r,,Hc2Unknown18,,,,,1800,,,HEX:*,,,
+r,,Hc2ExtHeatDemand,,,,,1900,,,onoff,,,indicator of external heat demand for Hc2
+r,,Hc2MixerPosition,Mixer Position Heating Circuit 2,,,,1A00,,,EXP,,,"position of mixer for Hc2 (<0 closing, >0 opening)"
+r,,Hc2Status,Status Heating Circuit 2,,,,1B00,,,UCH,,,status of Hc2
+r,,Hc2HeatCurveAdaption,Adaptive Heatcurve Heating Circuit 2,,,,1C00,,,EXP,,,adaption applied to heating curve of Hc2
+r,,Hc2Unknown1D,,,,,1D00,,,HEX:*,,,
+r,,Hc2PumpStatus,PumpStatus Heating Circuit 2,,,,1E00,,,onoff,,,pump status of Hc2
+r,,Hc2Unknown1F,,,,,1F00,,,HEX:*,,,
+r,,Hc2Unknown20,,,,,2000,,,HEX:*,,,
+# ##### heating circuit 3 #####,,,,,,,,,,,,,
+*r,,,,,,B524,02000202,,,IGN:4,,,
+*w,,,,,,B524,02010202,,,,,,
+r,,Hc3Unknown00,,,,,0000,,,HEX:*,,,
+r,,Hc3Unknown01,,,,,0100,,,HEX:*,,,
+r,,Hc3CircuitType,CircuitType Heating Circuit 3,,,,0200,,,mctype;IGN:1,,,
+r;w,,Hc3DesiredReturnTemp,target return temperature Hc3,,,,0400,,,tempv,,,temperature for the increase in return circuit (default 30)
+r;w,,Hc3DewPointMonitoring,,,,,0500,,,onoff,,,Dew point monitoring enable/disable for Hc3
+r;w,,Hc3CoolingEnabled,,,,,0600,,,onoff,,,Cooling function enable/disable for Hc3
+r,,Hc3ActualFlowTempDesired,Actual Desired Flow Temperature Heating Circuit 3,,,,0700,,,tempv,,,current flow temperature setpoint of Hc3
+r,,Hc3FlowTemp,Flow Temperature Heating Circuit 3,,,,0800,,,tempv,,,current flow temperature of Hc3
+r,,Hc3Unknown09,(konstant 60),,,,0900,,,HEX:*,,,
+r;w,,Hc3DewPointOffset,Hc3 Temperature offset from dew point,,,,0A00,,,tempv,,,Dew point temperature margin for Hc3
+r;w,,Hc3ExcessTemp,ExcessTemp Heating Circuit 3,,,,0B00,,,calibrationv,,,excess temperature of Hc3 (flow temperature's setpoint is increased by this value to keep the mixing valve in its control range)
+r;w,,Hc3DesiredTemp,Desired Temperature Heating Circuit 3,,,,0C00,,,tempv,,,
+r;w,,Hc3DesiredSetbackTemp,,,,,0D00,,,tempv,,,target setback temperature Hc3 (fixed circuit type)
+r;w,,Hc3SetBackMode,,,,,0E00,,,offmode2,,,operation of Hc3 during the setback time
+r;w,,Hc3HeatCurve,Heatcurve Heating Circuit 3,,,,0F00,,,EXP,,,heating curve of Hc3
+r;w,,Hc3MaxHeatingFlowTempDesired,MaxFlowTempDesired Heating Circuit 3,,,,1000,,,tempv,,,maximum heating flow temperature setpoint (end emphasis) of Hc3
+r;w,,Hc3MinCoolingFlowTempDesired,,,,,1100,,,tempv,,,minimum cooling flow temperature setpoint of Hc3 
+r;w,,Hc3MinHeatingFlowTempDesired,MinFlowTempDesired Heating Circuit 3,,,,1200,,,tempv,,,minimum heating flow temperature setpoint (end emphasis) of Hc3
+r,,Hc3Unknown13,,,,,1300,,,HEX:*,,,
+r;w,,Hc3SummerTempLimit,Switch off temperature threshold Heating Circuit 3,,,,1400,,,tempv,,,if outside temperature > summer limit => heating is OFF;applies to comfort and night setback setpoint
+r;w,,Hc3RoomTempMod,,,,,1500,,,rcmode2,,,room temperature modulation of Hc3
+r,,Hc3Unknown16,,,,,1600,,,HEX:*,,,
+r,,Hc3Unknown17,,,,,1700,,,HEX:*,,,
+r,,Hc3Unknown18,,,,,1800,,,HEX:*,,,
+r,,Hc3ExtHeatDemand,,,,,1900,,,onoff,,,indicator of external heat demand for Hc3
+r,,Hc3MixerPosition,Mixer Position Heating Circuit 3,,,,1A00,,,EXP,,,"position of mixer for Hc3 (<0 closing, >0 opening)"
+r,,Hc3Status,Status Heating Circuit 3,,,,1B00,,,UCH,,,status of Hc3
+r,,Hc3HeatCurveAdaption,Adaptive Heatcurve Heating Circuit 3,,,,1C00,,,EXP,,,adaption applied to heating curve of Hc3
+r,,Hc3Unknown1D,,,,,1D00,,,HEX:*,,,
+r,,Hc3PumpStatus,PumpStatus Heating Circuit 3,,,,1E00,,,onoff,,,pump status of Hc3
+r,,Hc3Unknown1F,,,,,1F00,,,HEX:*,,,
+r,,Hc3Unknown20,,,,,2000,,,HEX:*,,,
+# ##### heating circuit 4 #####,,,,,,,,,,,,,
+*r,,,,,,B524,02000203,,,IGN:4,,,
+*w,,,,,,B524,02010203,,,,,,
+r,,Hc4Unknown00,,,,,0000,,,HEX:*,,,
+r,,Hc4Unknown01,,,,,0100,,,HEX:*,,,
+r,,Hc4CircuitType,CircuitType Heating circuit 4,,,,0200,,,mctype;IGN:1,,,
+r;w,,Hc4DesiredReturnTemp,target return temperature Hc4,,,,0400,,,tempv,,,temperature for the increase in return circuit (default 30)
+r;w,,Hc4DewPointMonitoring,,,,,0500,,,onoff,,,Dew point monitoring enable/disable for Hc4
+r;w,,Hc4CoolingEnabled,,,,,0600,,,onoff,,,Cooling function enable/disable for Hc4
+r,,Hc4ActualFlowTempDesired,Actual Desired Flow Temperature Heating circuit 4,,,,0700,,,tempv,,,current flow temperature setpoint of Hc4
+r,,Hc4FlowTemp,Flow Temperature Heating circuit 4,,,,0800,,,tempv,,,current flow temperature of Hc4
+r,,Hc4Unknown09,(konstant 60),,,,0900,,,HEX:*,,,
+r;w,,Hc4DewPointOffset,Hc4 Temperature offset from dew point,,,,0A00,,,tempv,,,Dew point temperature margin for Hc4
+r;w,,Hc4ExcessTemp,ExcessTemp Heating circuit 4,,,,0B00,,,calibrationv,,,excess temperature of Hc4 (flow temperature's setpoint is increased by this value to keep the mixing valve in its control range)
+r;w,,Hc4DesiredTemp,Desired Temperature Heating circuit 4,,,,0C00,,,tempv,,,
+r;w,,Hc4DesiredSetbackTemp,,,,,0D00,,,tempv,,,target setback temperature Hc4 (fixed circuit type)
+r;w,,Hc4SetBackMode,,,,,0E00,,,offmode2,,,operation of Hc4 during the setback time
+r;w,,Hc4HeatCurve,Heatcurve Heating circuit 4,,,,0F00,,,EXP,,,heating curve of Hc4
+r;w,,Hc4MaxHeatingFlowTempDesired,MaxFlowTempDesired Heating circuit 4,,,,1000,,,tempv,,,maximum heating flow temperature setpoint (end emphasis) of Hc4
+r;w,,Hc4MinCoolingFlowTempDesired,,,,,1100,,,tempv,,,minimum cooling flow temperature setpoint of Hc4 
+r;w,,Hc4MinHeatingFlowTempDesired,MinFlowTempDesired Heating circuit 4,,,,1200,,,tempv,,,minimum heating flow temperature setpoint (end emphasis) of Hc4
+r,,Hc4Unknown13,,,,,1300,,,HEX:*,,,
+r;w,,Hc4SummerTempLimit,Switch off temperature threshold Heating circuit 4,,,,1400,,,tempv,,,if outside temperature > summer limit => heating is OFF;applies to comfort and night setback setpoint
+r;w,,Hc4RoomTempMod,,,,,1500,,,rcmode2,,,room temperature modulation of Hc4
+r,,Hc4Unknown16,,,,,1600,,,HEX:*,,,
+r,,Hc4Unknown17,,,,,1700,,,HEX:*,,,
+r,,Hc4Unknown18,,,,,1800,,,HEX:*,,,
+r,,Hc4ExtHeatDemand,,,,,1900,,,onoff,,,indicator of external heat demand for Hc4
+r,,Hc4MixerPosition,Mixer Position Heating circuit 4,,,,1A00,,,EXP,,,"position of mixer for Hc4 (<0 closing, >0 opening)"
+r,,Hc4Status,Status Heating circuit 4,,,,1B00,,,UCH,,,status of Hc4
+r,,Hc4HeatCurveAdaption,Adaptive Heatcurve Heating circuit 4,,,,1C00,,,EXP,,,adaption applied to heating curve of Hc4
+r,,Hc4Unknown1D,,,,,1D00,,,HEX:*,,,
+r,,Hc4PumpStatus,PumpStatus Heating circuit 4,,,,1E00,,,onoff,,,pump status of Hc4
+r,,Hc4Unknown1F,,,,,1F00,,,HEX:*,,,
+r,,Hc4Unknown20,,,,,2000,,,HEX:*,,,
+# ##### heating circuit 5 #####,,,,,,,,,,,,,
+*r,,,,,,B524,02000204,,,IGN:4,,,
+*w,,,,,,B524,02010204,,,,,,
+r,,Hc5Unknown00,,,,,0000,,,HEX:*,,,
+r,,Hc5Unknown01,,,,,0100,,,HEX:*,,,
+r,,Hc5CircuitType,CircuitType Heating circuit 5,,,,0200,,,mctype;IGN:1,,,
+r;w,,Hc5DesiredReturnTemp,target return temperature Hc5,,,,0400,,,tempv,,,temperature for the increase in return circuit (default 30)
+r;w,,Hc5DewPointMonitoring,,,,,0500,,,onoff,,,Dew point monitoring enable/disable for Hc5
+r;w,,Hc5CoolingEnabled,,,,,0600,,,onoff,,,Cooling function enable/disable for Hc5
+r,,Hc5ActualFlowTempDesired,Actual Desired Flow Temperature Heating circuit 5,,,,0700,,,tempv,,,current flow temperature setpoint of Hc5
+r,,Hc5FlowTemp,Flow Temperature Heating circuit 5,,,,0800,,,tempv,,,current flow temperature of Hc5
+r,,Hc5Unknown09,(konstant 60),,,,0900,,,HEX:*,,,
+r;w,,Hc5DewPointOffset,Hc5 Temperature offset from dew point,,,,0A00,,,tempv,,,Dew point temperature margin for Hc5
+r;w,,Hc5ExcessTemp,ExcessTemp Heating circuit 5,,,,0B00,,,calibrationv,,,excess temperature of Hc5 (flow temperature's setpoint is increased by this value to keep the mixing valve in its control range)
+r;w,,Hc5DesiredTemp,Desired Temperature Heating circuit 5,,,,0C00,,,tempv,,,
+r;w,,Hc5DesiredSetbackTemp,,,,,0D00,,,tempv,,,target setback temperature Hc5 (fixed circuit type)
+r;w,,Hc5SetBackMode,,,,,0E00,,,offmode2,,,operation of Hc5 during the setback time
+r;w,,Hc5HeatCurve,Heatcurve Heating circuit 5,,,,0F00,,,EXP,,,heating curve of Hc5
+r;w,,Hc5MaxHeatingFlowTempDesired,MaxFlowTempDesired Heating circuit 5,,,,1000,,,tempv,,,maximum heating flow temperature setpoint (end emphasis) of Hc5
+r;w,,Hc5MinCoolingFlowTempDesired,,,,,1100,,,tempv,,,minimum cooling flow temperature setpoint of Hc5 
+r;w,,Hc5MinHeatingFlowTempDesired,MinFlowTempDesired Heating circuit 5,,,,1200,,,tempv,,,minimum heating flow temperature setpoint (end emphasis) of Hc5
+r,,Hc5Unknown13,,,,,1300,,,HEX:*,,,
+r;w,,Hc5SummerTempLimit,Switch off temperature threshold Heating circuit 5,,,,1400,,,tempv,,,if outside temperature > summer limit => heating is OFF;applies to comfort and night setback setpoint
+r;w,,Hc5RoomTempMod,,,,,1500,,,rcmode2,,,room temperature modulation of Hc5
+r,,Hc5Unknown16,,,,,1600,,,HEX:*,,,
+r,,Hc5Unknown17,,,,,1700,,,HEX:*,,,
+r,,Hc5Unknown18,,,,,1800,,,HEX:*,,,
+r,,Hc5ExtHeatDemand,,,,,1900,,,onoff,,,indicator of external heat demand for Hc5
+r,,Hc5MixerPosition,Mixer Position Heating circuit 5,,,,1A00,,,EXP,,,"position of mixer for Hc5 (<0 closing, >0 opening)"
+r,,Hc5Status,Status Heating circuit 5,,,,1B00,,,UCH,,,status of Hc5
+r,,Hc5HeatCurveAdaption,Adaptive Heatcurve Heating circuit 5,,,,1C00,,,EXP,,,adaption applied to heating curve of Hc5
+r,,Hc5Unknown1D,,,,,1D00,,,HEX:*,,,
+r,,Hc5PumpStatus,PumpStatus Heating circuit 5,,,,1E00,,,onoff,,,pump status of Hc5
+r,,Hc5Unknown1F,,,,,1F00,,,HEX:*,,,
+r,,Hc5Unknown20,,,,,2000,,,HEX:*,,,
+# ##### heating circuit 6 #####,,,,,,,,,,,,,
+*r,,,,,,B524,02000205,,,IGN:4,,,
+*w,,,,,,B524,02010205,,,,,,
+r,,Hc6Unknown00,,,,,0000,,,HEX:*,,,
+r,,Hc6Unknown01,,,,,0100,,,HEX:*,,,
+r,,Hc6CircuitType,CircuitType Heating circuit 6,,,,0200,,,mctype;IGN:1,,,
+r;w,,Hc6DesiredReturnTemp,target return temperature Hc6,,,,0400,,,tempv,,,temperature for the increase in return circuit (default 30)
+r;w,,Hc6DewPointMonitoring,,,,,0500,,,onoff,,,Dew point monitoring enable/disable for Hc6
+r;w,,Hc6CoolingEnabled,,,,,0600,,,onoff,,,Cooling function enable/disable for Hc6
+r,,Hc6ActualFlowTempDesired,Actual Desired Flow Temperature Heating circuit 6,,,,0700,,,tempv,,,current flow temperature setpoint of Hc6
+r,,Hc6FlowTemp,Flow Temperature Heating circuit 6,,,,0800,,,tempv,,,current flow temperature of Hc6
+r,,Hc6Unknown09,(konstant 60),,,,0900,,,HEX:*,,,
+r;w,,Hc6DewPointOffset,Hc6 Temperature offset from dew point,,,,0A00,,,tempv,,,Dew point temperature margin for Hc6
+r;w,,Hc6ExcessTemp,ExcessTemp Heating circuit 6,,,,0B00,,,calibrationv,,,excess temperature of Hc6 (flow temperature's setpoint is increased by this value to keep the mixing valve in its control range)
+r;w,,Hc6DesiredTemp,Desired Temperature Heating circuit 6,,,,0C00,,,tempv,,,
+r;w,,Hc6DesiredSetbackTemp,,,,,0D00,,,tempv,,,target setback temperature Hc6 (fixed circuit type)
+r;w,,Hc6SetBackMode,,,,,0E00,,,offmode2,,,operation of Hc6 during the setback time
+r;w,,Hc6HeatCurve,Heatcurve Heating circuit 6,,,,0F00,,,EXP,,,heating curve of Hc6
+r;w,,Hc6MaxHeatingFlowTempDesired,MaxFlowTempDesired Heating circuit 6,,,,1000,,,tempv,,,maximum heating flow temperature setpoint (end emphasis) of Hc6
+r;w,,Hc6MinCoolingFlowTempDesired,,,,,1100,,,tempv,,,minimum cooling flow temperature setpoint of Hc6 
+r;w,,Hc6MinHeatingFlowTempDesired,MinFlowTempDesired Heating circuit 6,,,,1200,,,tempv,,,minimum heating flow temperature setpoint (end emphasis) of Hc6
+r,,Hc6Unknown13,,,,,1300,,,HEX:*,,,
+r;w,,Hc6SummerTempLimit,Switch off temperature threshold Heating circuit 6,,,,1400,,,tempv,,,if outside temperature > summer limit => heating is OFF;applies to comfort and night setback setpoint
+r;w,,Hc6RoomTempMod,,,,,1500,,,rcmode2,,,room temperature modulation of Hc6
+r,,Hc6Unknown16,,,,,1600,,,HEX:*,,,
+r,,Hc6Unknown17,,,,,1700,,,HEX:*,,,
+r,,Hc6Unknown18,,,,,1800,,,HEX:*,,,
+r,,Hc6ExtHeatDemand,,,,,1900,,,onoff,,,indicator of external heat demand for Hc6
+r,,Hc6MixerPosition,Mixer Position Heating circuit 6,,,,1A00,,,EXP,,,"position of mixer for Hc6 (<0 closing, >0 opening)"
+r,,Hc6Status,Status Heating circuit 6,,,,1B00,,,UCH,,,status of Hc6
+r,,Hc6HeatCurveAdaption,Adaptive Heatcurve Heating circuit 6,,,,1C00,,,EXP,,,adaption applied to heating curve of Hc6
+r,,Hc6Unknown1D,,,,,1D00,,,HEX:*,,,
+r,,Hc6PumpStatus,PumpStatus Heating circuit 6,,,,1E00,,,onoff,,,pump status of Hc6
+r,,Hc6Unknown1F,,,,,1F00,,,HEX:*,,,
+r,,Hc6Unknown20,,,,,2000,,,HEX:*,,,
+# ##### heating circuit 7 #####,,,,,,,,,,,,,
+*r,,,,,,B524,02000206,,,IGN:4,,,
+*w,,,,,,B524,02010206,,,,,,
+r,,Hc7Unknown00,,,,,0000,,,HEX:*,,,
+r,,Hc7Unknown01,,,,,0100,,,HEX:*,,,
+r,,Hc7CircuitType,CircuitType Heating circuit 7,,,,0200,,,mctype;IGN:1,,,
+r;w,,Hc7DesiredReturnTemp,target return temperature Hc7,,,,0400,,,tempv,,,temperature for the increase in return circuit (default 30)
+r;w,,Hc7DewPointMonitoring,,,,,0500,,,onoff,,,Dew point monitoring enable/disable for Hc7
+r;w,,Hc7CoolingEnabled,,,,,0600,,,onoff,,,Cooling function enable/disable for Hc7
+r,,Hc7ActualFlowTempDesired,Actual Desired Flow Temperature Heating circuit 7,,,,0700,,,tempv,,,current flow temperature setpoint of Hc7
+r,,Hc7FlowTemp,Flow Temperature Heating circuit 7,,,,0800,,,tempv,,,current flow temperature of Hc7
+r,,Hc7Unknown09,(konstant 60),,,,0900,,,HEX:*,,,
+r;w,,Hc7DewPointOffset,Hc7 Temperature offset from dew point,,,,0A00,,,tempv,,,Dew point temperature margin for Hc7
+r;w,,Hc7ExcessTemp,ExcessTemp Heating circuit 7,,,,0B00,,,calibrationv,,,excess temperature of Hc7 (flow temperature's setpoint is increased by this value to keep the mixing valve in its control range)
+r;w,,Hc7DesiredTemp,Desired Temperature Heating circuit 7,,,,0C00,,,tempv,,,
+r;w,,Hc7DesiredSetbackTemp,,,,,0D00,,,tempv,,,target setback temperature Hc7 (fixed circuit type)
+r;w,,Hc7SetBackMode,,,,,0E00,,,offmode2,,,operation of Hc7 during the setback time
+r;w,,Hc7HeatCurve,Heatcurve Heating circuit 7,,,,0F00,,,EXP,,,heating curve of Hc7
+r;w,,Hc7MaxHeatingFlowTempDesired,MaxFlowTempDesired Heating circuit 7,,,,1000,,,tempv,,,maximum heating flow temperature setpoint (end emphasis) of Hc7
+r;w,,Hc7MinCoolingFlowTempDesired,,,,,1100,,,tempv,,,minimum cooling flow temperature setpoint of Hc7 
+r;w,,Hc7MinHeatingFlowTempDesired,MinFlowTempDesired Heating circuit 7,,,,1200,,,tempv,,,minimum heating flow temperature setpoint (end emphasis) of Hc7
+r,,Hc7Unknown13,,,,,1300,,,HEX:*,,,
+r;w,,Hc7SummerTempLimit,Switch off temperature threshold Heating circuit 7,,,,1400,,,tempv,,,if outside temperature > summer limit => heating is OFF;applies to comfort and night setback setpoint
+r;w,,Hc7RoomTempMod,,,,,1500,,,rcmode2,,,room temperature modulation of Hc7
+r,,Hc7Unknown16,,,,,1600,,,HEX:*,,,
+r,,Hc7Unknown17,,,,,1700,,,HEX:*,,,
+r,,Hc7Unknown18,,,,,1800,,,HEX:*,,,
+r,,Hc7ExtHeatDemand,,,,,1900,,,onoff,,,indicator of external heat demand for Hc7
+r,,Hc7MixerPosition,Mixer Position Heating circuit 7,,,,1A00,,,EXP,,,"position of mixer for Hc7 (<0 closing, >0 opening)"
+r,,Hc7Status,Status Heating circuit 7,,,,1B00,,,UCH,,,status of Hc7
+r,,Hc7HeatCurveAdaption,Adaptive Heatcurve Heating circuit 7,,,,1C00,,,EXP,,,adaption applied to heating curve of Hc7
+r,,Hc7Unknown1D,,,,,1D00,,,HEX:*,,,
+r,,Hc7PumpStatus,PumpStatus Heating circuit 7,,,,1E00,,,onoff,,,pump status of Hc7
+r,,Hc7Unknown1F,,,,,1F00,,,HEX:*,,,
+r,,Hc7Unknown20,,,,,2000,,,HEX:*,,,
+# ##### heating circuit 8 #####,,,,,,,,,,,,,
+*r,,,,,,B524,02000207,,,IGN:4,,,
+*w,,,,,,B524,02010207,,,,,,
+r,,Hc8Unknown00,,,,,0000,,,HEX:*,,,
+r,,Hc8Unknown01,,,,,0100,,,HEX:*,,,
+r,,Hc8CircuitType,CircuitType Heating circuit 8,,,,0200,,,mctype;IGN:1,,,
+r;w,,Hc8DesiredReturnTemp,target return temperature Hc8,,,,0400,,,tempv,,,temperature for the increase in return circuit (default 30)
+r;w,,Hc8DewPointMonitoring,,,,,0500,,,onoff,,,Dew point monitoring enable/disable for Hc8
+r;w,,Hc8CoolingEnabled,,,,,0600,,,onoff,,,Cooling function enable/disable for Hc8
+r,,Hc8ActualFlowTempDesired,Actual Desired Flow Temperature Heating circuit 8,,,,0700,,,tempv,,,current flow temperature setpoint of Hc8
+r,,Hc8FlowTemp,Flow Temperature Heating circuit 8,,,,0800,,,tempv,,,current flow temperature of Hc8
+r,,Hc8Unknown09,(konstant 60),,,,0900,,,HEX:*,,,
+r;w,,Hc8DewPointOffset,Hc8 Temperature offset from dew point,,,,0A00,,,tempv,,,Dew point temperature margin for Hc8
+r;w,,Hc8ExcessTemp,ExcessTemp Heating circuit 8,,,,0B00,,,calibrationv,,,excess temperature of Hc8 (flow temperature's setpoint is increased by this value to keep the mixing valve in its control range)
+r;w,,Hc8DesiredTemp,Desired Temperature Heating circuit 8,,,,0C00,,,tempv,,,
+r;w,,Hc8DesiredSetbackTemp,,,,,0D00,,,tempv,,,target setback temperature Hc8 (fixed circuit type)
+r;w,,Hc8SetBackMode,,,,,0E00,,,offmode2,,,operation of Hc8 during the setback time
+r;w,,Hc8HeatCurve,Heatcurve Heating circuit 8,,,,0F00,,,EXP,,,heating curve of Hc8
+r;w,,Hc8MaxHeatingFlowTempDesired,MaxFlowTempDesired Heating circuit 8,,,,1000,,,tempv,,,maximum heating flow temperature setpoint (end emphasis) of Hc8
+r;w,,Hc8MinCoolingFlowTempDesired,,,,,1100,,,tempv,,,minimum cooling flow temperature setpoint of Hc8 
+r;w,,Hc8MinHeatingFlowTempDesired,MinFlowTempDesired Heating circuit 8,,,,1200,,,tempv,,,minimum heating flow temperature setpoint (end emphasis) of Hc8
+r,,Hc8Unknown13,,,,,1300,,,HEX:*,,,
+r;w,,Hc8SummerTempLimit,Switch off temperature threshold Heating circuit 8,,,,1400,,,tempv,,,if outside temperature > summer limit => heating is OFF;applies to comfort and night setback setpoint
+r;w,,Hc8RoomTempMod,,,,,1500,,,rcmode2,,,room temperature modulation of Hc8
+r,,Hc8Unknown16,,,,,1600,,,HEX:*,,,
+r,,Hc8Unknown17,,,,,1700,,,HEX:*,,,
+r,,Hc8Unknown18,,,,,1800,,,HEX:*,,,
+r,,Hc8ExtHeatDemand,,,,,1900,,,onoff,,,indicator of external heat demand for Hc8
+r,,Hc8MixerPosition,Mixer Position Heating circuit 8,,,,1A00,,,EXP,,,"position of mixer for Hc8 (<0 closing, >0 opening)"
+r,,Hc8Status,Status Heating circuit 8,,,,1B00,,,UCH,,,status of Hc8
+r,,Hc8HeatCurveAdaption,Adaptive Heatcurve Heating circuit 8,,,,1C00,,,EXP,,,adaption applied to heating curve of Hc8
+r,,Hc8Unknown1D,,,,,1D00,,,HEX:*,,,
+r,,Hc8PumpStatus,PumpStatus Heating circuit 8,,,,1E00,,,onoff,,,pump status of Hc8
+r,,Hc8Unknown1F,,,,,1F00,,,HEX:*,,,
+r,,Hc8Unknown20,,,,,2000,,,HEX:*,,,
+# ##### heating circuit 9 #####,,,,,,,,,,,,,
+*r,,,,,,B524,02000208,,,IGN:4,,,
+*w,,,,,,B524,02010208,,,,,,
+r,,Hc9Unknown00,,,,,0000,,,HEX:*,,,
+r,,Hc9Unknown01,,,,,0100,,,HEX:*,,,
+r,,Hc9CircuitType,CircuitType Heating circuit 9,,,,0200,,,mctype;IGN:1,,,
+r;w,,Hc9DesiredReturnTemp,target return temperature Hc9,,,,0400,,,tempv,,,temperature for the increase in return circuit (default 30)
+r;w,,Hc9DewPointMonitoring,,,,,0500,,,onoff,,,Dew point monitoring enable/disable for Hc9
+r;w,,Hc9CoolingEnabled,,,,,0600,,,onoff,,,Cooling function enable/disable for Hc9
+r,,Hc9ActualFlowTempDesired,Actual Desired Flow Temperature Heating circuit 9,,,,0700,,,tempv,,,current flow temperature setpoint of Hc9
+r,,Hc9FlowTemp,Flow Temperature Heating circuit 9,,,,0800,,,tempv,,,current flow temperature of Hc9
+r,,Hc9Unknown09,(konstant 60),,,,0900,,,HEX:*,,,
+r;w,,Hc9DewPointOffset,Hc9 Temperature offset from dew point,,,,0A00,,,tempv,,,Dew point temperature margin for Hc9
+r;w,,Hc9ExcessTemp,ExcessTemp Heating circuit 9,,,,0B00,,,calibrationv,,,excess temperature of Hc9 (flow temperature's setpoint is increased by this value to keep the mixing valve in its control range)
+r;w,,Hc9DesiredTemp,Desired Temperature Heating circuit 9,,,,0C00,,,tempv,,,
+r;w,,Hc9DesiredSetbackTemp,,,,,0D00,,,tempv,,,target setback temperature Hc9 (fixed circuit type)
+r;w,,Hc9SetBackMode,,,,,0E00,,,offmode2,,,operation of Hc9 during the setback time
+r;w,,Hc9HeatCurve,Heatcurve Heating circuit 9,,,,0F00,,,EXP,,,heating curve of Hc9
+r;w,,Hc9MaxHeatingFlowTempDesired,MaxFlowTempDesired Heating circuit 9,,,,1000,,,tempv,,,maximum heating flow temperature setpoint (end emphasis) of Hc9
+r;w,,Hc9MinCoolingFlowTempDesired,,,,,1100,,,tempv,,,minimum cooling flow temperature setpoint of Hc9 
+r;w,,Hc9MinHeatingFlowTempDesired,MinFlowTempDesired Heating circuit 9,,,,1200,,,tempv,,,minimum heating flow temperature setpoint (end emphasis) of Hc9
+r,,Hc9Unknown13,,,,,1300,,,HEX:*,,,
+r;w,,Hc9SummerTempLimit,Switch off temperature threshold Heating circuit 9,,,,1400,,,tempv,,,if outside temperature > summer limit => heating is OFF;applies to comfort and night setback setpoint
+r;w,,Hc9RoomTempMod,,,,,1500,,,rcmode2,,,room temperature modulation of Hc9
+r,,Hc9Unknown16,,,,,1600,,,HEX:*,,,
+r,,Hc9Unknown17,,,,,1700,,,HEX:*,,,
+r,,Hc9Unknown18,,,,,1800,,,HEX:*,,,
+r,,Hc9ExtHeatDemand,,,,,1900,,,onoff,,,indicator of external heat demand for Hc9
+r,,Hc9MixerPosition,Mixer Position Heating circuit 9,,,,1A00,,,EXP,,,"position of mixer for Hc9 (<0 closing, >0 opening)"
+r,,Hc9Status,Status Heating circuit 9,,,,1B00,,,UCH,,,status of Hc9
+r,,Hc9HeatCurveAdaption,Adaptive Heatcurve Heating circuit 9,,,,1C00,,,EXP,,,adaption applied to heating curve of Hc9
+r,,Hc9Unknown1D,,,,,1D00,,,HEX:*,,,
+r,,Hc9PumpStatus,PumpStatus Heating circuit 9,,,,1E00,,,onoff,,,pump status of Hc9
+r,,Hc9Unknown1F,,,,,1F00,,,HEX:*,,,
+r,,Hc9Unknown20,,,,,2000,,,HEX:*,,,
+# ##### zone 1 #####,,,,,,,,,,,,,
+*r,,,,,,B524,02000300,,,IGN:4,,,
+*w,,,,,,B524,02010300,,,,,,
+r,,z1Unknown00,,,,,0000,,,HEX:*,,,
+r;w,,z1OpModeCooling,Cooling OpMode Zone 1,,,,0100,,,opmode2,,,Cooling operation mode of zone 1
+r;w,,z1CoolingRoomTempDesiredTimeControlled,Desired Cooling Room Temperature Zone 1 time controlled,,,,0200,,,tempv,,,manual controlled desired cooling room temperature for zone 1
+r;w,,z1HolidayStartDate,,,,,0300,,,hfrom,,,start date of holidays for zone 1
+r;w,,z1HolidayEndDate,,,,,0400,,,hto,,,end date of holidays for zone 1
+r;w,,z1HolidayTemp,Holiday Period Target Temperature Zone 1,,,,0500,,,tempv,,,holiday setpoint for zone 1
+r;w,,z1OpModeHeating,Heating OpMode Zone 1,,,,0600,,,opmode2,,,Heating operation mode of zone 1
+r;w,,z1QuickVetoTemp,Quick Veto Temperature Zone 1,,,,0800,,,tempv,,,manual override setpoint for zone 1
+r;w,,z1SetBackTemp,Set Back Temperature Zone 1 (time controlled heating),,,,0900,,,tempv,,,set back setpoint for zone 1
+r;w,,z1SFMode,SFMode Zone 1,,,,0E00,,,sfmode,,,modes 2=party 4=onedayaway 5=onedayhome officially not supported in VRC720
+r,,z1RoomTemp,Actual Room Temperature Zone 1,,,,0F00,,,tempv,,,Actual Room Temperature Zone 1
+r,,z1Unknown10,,,,,1000,,,HEX:*,,,
+r,,z1Unknown11,,,,,1100,,,HEX:*,,,
+r,,z1ValveStatus,Valve Status Zone 1,,,,1200,,,UCH,,,valve status of zone 1
+r;w,,z1RoomZoneMapping,Raumregler Zuordnung Zone 1,,,,1300,,,zmapping,,,configures which controller (VRC720 or one of VR92) is assigned to zone 1
+r,,z1ActualHeatingRoomTempDesired,Actual Desired Heating Room Temperature Zone 1,,,,1400,,,tempv,,,current heating room setpoint considering all basic conditions passed to the control algorithms (0 = heating inactive)
+r,,z1ActualCoolingRoomTempDesired,Actual Desired Cooling Room Temperature Zone 1,,,,1500,,,tempv,,,current cooling room setpoint considering all basic conditions passed to the control algorithms (99 = cooling inactive)
+r;w,,z1Shortname,Shortname Zone 1,,,,1600,,,NTS:*,,,short name of zone 1
+r;w,,z1Name1,Name Zone 1 Part 1,,,,1700,,,NTS:*,,,name zone 1 part 1  
+r;w,,z1Name2,Name Zone 1 Part 2,,,,1800,,,NTS:*,,,name zone 1 part 2
+r,,z1Unknown19,,,,,1900,,,HEX:*,,,
+r,,z1Unknown1A,,,,,1A00,,,HEX:*,,,
+r,,z1Status,,,,,1B00,,,zoneStatus,,,
+r,,z1Unknown1C,,,,,1C00,,,HEX:*,,,
+r,,z1QuickVetoEndTime,Quick Veto End Time Zone 1,,,,1E00,,,HTI,,,Quick Veto mode end time for zone 1
+r;w,,z1HolidayEndTime,,,,,2000,,,HTI,,,end time of holidays for zone 1
+r;w,,z1HolidayStartTime,,,,,2100,,,HTI,,,start time of holidays for zone 1
+r;w,,z1HeatingRoomTempDesiredManualControlled,Desired Heating Room Temperature Zone 1 manual controlled,,,,2200,,,tempv,,,manual controlled desired heating room temperature for zone 1
+r;w,,z1CoolingRoomTempDesiredManualControlled,Desired Cooling Room Temperature Zone 1 manual controlled,,,,2300,,,tempv,,,manual controlled desired cooling room temperature for zone 1
+r,,z1QuickVetoEndDate,end date of Quick Veto mode Zone 1,,,,2400,,,date,,,Quick Veto mode end date Zone 1
+r,,z1Unknown25,,,,,2500,,,HEX:*,,,
+r;w,,z1QuickVetoDuration,Duration of Quick Veto mode in Hours Zone 1,,,,2600,,,EXP,,,valid values are 0.5-12 in 0.5 increments (default 3) writing enables quick veto mode
+r,,z1Unknown27,,,,,2700,,,HEX:*,,,
+r,,z1RoomHumidity,,,,,2800,,,EXP,,%,room humidity zone 1
+r,,z1Unknown29,,,,,2900,,,HEX:*,,,
+r,,z1Unknown2A,,,,,2A00,,,HEX:*,,,
+r,,z1Unknown2B,,,,,2B00,,,HEX:*,,,
+r,,z1Unknown2C,,,,,2C00,,,HEX:*,,,
+r,,z1Unknown2D,,,,,2D00,,,HEX:*,,,
+r,,z1Unknown2E,,,,,2E00,,,HEX:*,,,
+# ##### zone 2 #####,,,,,,,,,,,,,
+*r,,,,,,B524,02000301,,,IGN:4,,,
+*w,,,,,,B524,02010301,,,,,,
+r,,z2Unknown00,,,,,0000,,,HEX:*,,,
+r;w,,z2OpModeCooling,Cooling OpMode Zone 2,,,,0100,,,opmode2,,,Cooling operation mode of Zone 2
+r;w,,z2CoolingRoomTempDesiredTimeControlled,Desired Cooling Room Temperature Zone 2 time controlled,,,,0200,,,tempv,,,manual controlled desired cooling room temperature for Zone 2
+r;w,,z2HolidayStartDate,,,,,0300,,,hfrom,,,start date of holidays for Zone 2
+r;w,,z2HolidayEndDate,,,,,0400,,,hto,,,end date of holidays for Zone 2
+r;w,,z2HolidayTemp,Holiday Period Target Temperature Zone 2,,,,0500,,,tempv,,,holiday setpoint for Zone 2
+r;w,,z2OpModeHeating,Heating OpMode Zone 2,,,,0600,,,opmode2,,,Heating operation mode of Zone 2
+r;w,,z2QuickVetoTemp,Quick Veto Temperature Zone 2,,,,0800,,,tempv,,,manual override setpoint for Zone 2
+r;w,,z2SetBackTemp,Set Back Temperature Zone 2 (time controlled heating),,,,0900,,,tempv,,,set back setpoint for Zone 2
+r;w,,z2SFMode,SFMode Zone 2,,,,0E00,,,sfmode,,,modes 2=party 4=onedayaway 5=onedayhome officially not supported in VRC720
+r,,z2RoomTemp,Actual Room Temperature Zone 2,,,,0F00,,,tempv,,,Actual Room Temperature Zone 2
+r,,z2Unknown10,,,,,1000,,,HEX:*,,,
+r,,z2Unknown11,,,,,1100,,,HEX:*,,,
+r,,z2ValveStatus,Valve Status Zone 2,,,,1200,,,UCH,,,valve status of Zone 2
+r;w,,z2RoomZoneMapping,Raumregler Zuordnung Zone 2,,,,1300,,,zmapping,,,configures which controller (VRC720 or one of VR92) is assigned to Zone 2
+r,,z2ActualHeatingRoomTempDesired,Actual Desired Heating Room Temperature Zone 2,,,,1400,,,tempv,,,current heating room setpoint considering all basic conditions passed to the control algorithms (0 = heating inactive)
+r,,z2ActualCoolingRoomTempDesired,Actual Desired Cooling Room Temperature Zone 2,,,,1500,,,tempv,,,current cooling room setpoint considering all basic conditions passed to the control algorithms (99 = cooling inactive)
+r;w,,z2Shortname,Shortname zone 2,,,,1600,,,NTS:*,,,short name of zone 2
+r;w,,z2Name1,Name zone 2 Part 1,,,,1700,,,NTS:*,,,name zone 2 part 1  
+r;w,,z2Name2,Name zone 2 Part 2,,,,1800,,,NTS:*,,,name zone 2 part 2
+r,,z2Unknown19,,,,,1900,,,HEX:*,,,
+r,,z2Unknown1A,,,,,1A00,,,HEX:*,,,
+r,,z2Status,,,,,1B00,,,zoneStatus,,,
+r,,z2Unknown1C,,,,,1C00,,,HEX:*,,,
+r;w,,z2QuickVetoEndTime,Quick Veto End Time Zone 2,,,,1E00,,,HTI,,,manual override end time for Zone 2
+r;w,,z2HolidayEndTime,,,,,2000,,,HTI,,,end time of holidays for Zone 2
+r;w,,z2HolidayStartTime,,,,,2100,,,HTI,,,start time of holidays for Zone 2
+r;w,,z2HeatingRoomTempDesiredManualControlled,Desired Heating Room Temperature Zone 2 manual controlled,,,,2200,,,tempv,,,manual controlled desired heating room temperature for Zone 2
+r;w,,z2CoolingRoomTempDesiredManualControlled,Desired Cooling Room Temperature Zone 2 manual controlled,,,,2300,,,tempv,,,manual controlled desired cooling room temperature for Zone 2
+r,,z2QuickVetoEndDate,end date of Quick Veto mode Zone 2,,,,2400,,,date,,,Quick Veto mode end date Zone 2
+r,,z2Unknown25,,,,,2500,,,HEX:*,,,
+r;w,,z2QuickVetoDuration,Duration of Quick Veto mode in Hours Zone 2,,,,2600,,,EXP,,,valid values are 0.5-12 in 0.5 increments (default 3) writing enables quick veto mode
+r,,z2Unknown27,,,,,2700,,,HEX:*,,,
+r,,z2RoomHumidity,,,,,2800,,,EXP,,%,room humidity Zone 2
+r,,z2Unknown29,,,,,2900,,,HEX:*,,,
+r,,z2Unknown2A,,,,,2A00,,,HEX:*,,,
+r,,z2Unknown2B,,,,,2B00,,,HEX:*,,,
+r,,z2Unknown2C,,,,,2C00,,,HEX:*,,,
+r,,z2Unknown2D,,,,,2D00,,,HEX:*,,,
+r,,z2Unknown2E,,,,,2E00,,,HEX:*,,,
+# ##### zone 3 #####,,,,,,,,,,,,,
+*r,,,,,,B524,02000302,,,IGN:4,,,
+*w,,,,,,B524,02010302,,,,,,
+r,,z3Unknown00,,,,,0000,,,HEX:*,,,
+r;w,,z3OpModeCooling,Cooling OpMode Zone 3,,,,0100,,,opmode2,,,Cooling operation mode of Zone 3
+r;w,,z3CoolingRoomTempDesiredTimeControlled,Desired Cooling Room Temperature Zone 3 time controlled,,,,0200,,,tempv,,,manual controlled desired cooling room temperature for Zone 3
+r;w,,z3HolidayStartDate,,,,,0300,,,hfrom,,,start date of holidays for Zone 3
+r;w,,z3HolidayEndDate,,,,,0400,,,hto,,,end date of holidays for Zone 3
+r;w,,z3HolidayTemp,Holiday Period Target Temperature Zone 3,,,,0500,,,tempv,,,holiday setpoint for Zone 3
+r;w,,z3OpModeHeating,Heating OpMode Zone 3,,,,0600,,,opmode2,,,Heating operation mode of Zone 3
+r;w,,z3QuickVetoTemp,Quick Veto Temperature Zone 3,,,,0800,,,tempv,,,manual override setpoint for Zone 3
+r;w,,z3SetBackTemp,Set Back Temperature Zone 3 (time controlled heating),,,,0900,,,tempv,,,set back setpoint for Zone 3
+r;w,,z3SFMode,SFMode Zone 3,,,,0E00,,,sfmode,,,modes 2=party 4=onedayaway 5=onedayhome officially not supported in VRC720
+r,,z3RoomTemp,Actual Room Temperature Zone 3,,,,0F00,,,tempv,,,Actual Room Temperature Zone 3
+r,,z3Unknown10,,,,,1000,,,HEX:*,,,
+r,,z3Unknown11,,,,,1100,,,HEX:*,,,
+r,,z3ValveStatus,Valve Status Zone 3,,,,1200,,,UCH,,,valve status of Zone 3
+r;w,,z3RoomZoneMapping,Raumregler Zuordnung Zone 3,,,,1300,,,zmapping,,,configures which controller (VRC720 or one of VR92) is assigned to Zone 3
+r,,z3ActualHeatingRoomTempDesired,Actual Desired Heating Room Temperature Zone 3,,,,1400,,,tempv,,,current heating room setpoint considering all basic conditions passed to the control algorithms (0 = heating inactive)
+r,,z3ActualCoolingRoomTempDesired,Actual Desired Cooling Room Temperature Zone 3,,,,1500,,,tempv,,,current cooling room setpoint considering all basic conditions passed to the control algorithms (99 = cooling inactive)
+r;w,,z3Shortname,Shortname zone 3,,,,1600,,,NTS:*,,,short name of zone 3
+r;w,,z3Name1,Name zone 3 Part 1,,,,1700,,,NTS:*,,,name zone 3 part 1  
+r;w,,z3Name2,Name zone 3 Part 2,,,,1800,,,NTS:*,,,name zone 3 part 2
+r,,z3Unknown19,,,,,1900,,,HEX:*,,,
+r,,z3Unknown1A,,,,,1A00,,,HEX:*,,,
+r,,z3Status,,,,,1B00,,,zoneStatus,,,
+r,,z3Unknown1C,,,,,1C00,,,HEX:*,,,
+r;w,,z3QuickVetoEndTime,Quick Veto End Time Zone 3,,,,1E00,,,HTI,,,manual override end time for Zone 3
+r;w,,z3HolidayEndTime,,,,,2000,,,HTI,,,end time of holidays for Zone 3
+r;w,,z3HolidayStartTime,,,,,2100,,,HTI,,,start time of holidays for Zone 3
+r;w,,z3HeatingRoomTempDesiredManualControlled,Desired Heating Room Temperature Zone 3 manual controlled,,,,2200,,,tempv,,,manual controlled desired heating room temperature for Zone 3
+r;w,,z3CoolingRoomTempDesiredManualControlled,Desired Cooling Room Temperature Zone 3 manual controlled,,,,2300,,,tempv,,,manual controlled desired cooling room temperature for Zone 3
+r,,z3QuickVetoEndDate,end date of Quick Veto mode Zone 3,,,,2400,,,date,,,Quick Veto mode end date Zone 3
+r,,z3Unknown25,,,,,2500,,,HEX:*,,,
+r;w,,z3QuickVetoDuration,Duration of Quick Veto mode in Hours Zone 3,,,,2600,,,EXP,,,valid values are 0.5-12 in 0.5 increments (default 3) writing enables quick veto mode
+r,,z3Unknown27,,,,,2700,,,HEX:*,,,
+r,,z3RoomHumidity,,,,,2800,,,EXP,,%,room humidity Zone 3
+r,,z3Unknown29,,,,,2900,,,HEX:*,,,
+r,,z3Unknown2A,,,,,2A00,,,HEX:*,,,
+r,,z3Unknown2B,,,,,2B00,,,HEX:*,,,
+r,,z3Unknown2C,,,,,2C00,,,HEX:*,,,
+r,,z3Unknown2D,,,,,2D00,,,HEX:*,,,
+r,,z3Unknown2E,,,,,2E00,,,HEX:*,,,
+# ##### zone 4 #####,,,,,,,,,,,,,
+*r,,,,,,B524,02000303,,,IGN:4,,,
+*w,,,,,,B524,02010303,,,,,,
+r,,z4Unknown00,,,,,0000,,,HEX:*,,,
+r;w,,z4OpModeCooling,Cooling OpMode zone 4,,,,0100,,,opmode2,,,Cooling operation mode of zone 4
+r;w,,z4CoolingRoomTempDesiredTimeControlled,Desired Cooling Room Temperature zone 4 time controlled,,,,0200,,,tempv,,,manual controlled desired cooling room temperature for zone 4
+r;w,,z4HolidayStartDate,,,,,0300,,,hfrom,,,start date of holidays for zone 4
+r;w,,z4HolidayEndDate,,,,,0400,,,hto,,,end date of holidays for zone 4
+r;w,,z4HolidayTemp,Holiday Period Target Temperature zone 4,,,,0500,,,tempv,,,holiday setpoint for zone 4
+r;w,,z4OpModeHeating,Heating OpMode zone 4,,,,0600,,,opmode2,,,Heating operation mode of zone 4
+r;w,,z4QuickVetoTemp,Quick Veto Temperature zone 4,,,,0800,,,tempv,,,manual override setpoint for zone 4
+r;w,,z4SetBackTemp,Set Back Temperature zone 4 (time controlled heating),,,,0900,,,tempv,,,set back setpoint for zone 4
+r;w,,z4SFMode,SFMode zone 4,,,,0E00,,,sfmode,,,modes 2=party 4=onedayaway 5=onedayhome officially not supported in VRC720
+r,,z4RoomTemp,Actual Room Temperature zone 4,,,,0F00,,,tempv,,,Actual Room Temperature zone 4
+r,,z4Unknown10,,,,,1000,,,HEX:*,,,
+r,,z4Unknown11,,,,,1100,,,HEX:*,,,
+r,,z4ValveStatus,Valve Status zone 4,,,,1200,,,UCH,,,valve status of zone 4
+r;w,,z4RoomZoneMapping,Raumregler Zuordnung zone 4,,,,1300,,,zmapping,,,configures which controller (VRC720 or one of VR92) is assigned to zone 4
+r,,z4ActualHeatingRoomTempDesired,Actual Desired Heating Room Temperature zone 4,,,,1400,,,tempv,,,current heating room setpoint considering all basic conditions passed to the control algorithms (0 = heating inactive)
+r,,z4ActualCoolingRoomTempDesired,Actual Desired Cooling Room Temperature zone 4,,,,1500,,,tempv,,,current cooling room setpoint considering all basic conditions passed to the control algorithms (99 = cooling inactive)
+r;w,,z4Shortname,Shortname zone 4,,,,1600,,,NTS:*,,,short name of zone 4
+r;w,,z4Name1,Name zone 4 Part 1,,,,1700,,,NTS:*,,,name zone 4 part 1  
+r;w,,z4Name2,Name zone 4 Part 2,,,,1800,,,NTS:*,,,name zone 4 part 2
+r,,z4Unknown19,,,,,1900,,,HEX:*,,,
+r,,z4Unknown1A,,,,,1A00,,,HEX:*,,,
+r,,z4Status,,,,,1B00,,,zoneStatus,,,
+r,,z4Unknown1C,,,,,1C00,,,HEX:*,,,
+r;w,,z4QuickVetoEndTime,Quick Veto End Time zone 4,,,,1E00,,,HTI,,,manual override end time for zone 4
+r;w,,z4HolidayEndTime,,,,,2000,,,HTI,,,end time of holidays for zone 4
+r;w,,z4HolidayStartTime,,,,,2100,,,HTI,,,start time of holidays for zone 4
+r;w,,z4HeatingRoomTempDesiredManualControlled,Desired Heating Room Temperature zone 4 manual controlled,,,,2200,,,tempv,,,manual controlled desired heating room temperature for zone 4
+r;w,,z4CoolingRoomTempDesiredManualControlled,Desired Cooling Room Temperature zone 4 manual controlled,,,,2300,,,tempv,,,manual controlled desired cooling room temperature for zone 4
+r,,z4QuickVetoEndDate,end date of Quick Veto mode zone 4,,,,2400,,,date,,,Quick Veto mode end date zone 4
+r,,z4Unknown25,,,,,2500,,,HEX:*,,,
+r;w,,z4QuickVetoDuration,Duration of Quick Veto mode in Hours zone 4,,,,2600,,,EXP,,,valid values are 0.5-12 in 0.5 increments (default 3) writing enables quick veto mode
+r,,z4Unknown27,,,,,2700,,,HEX:*,,,
+r,,z4RoomHumidity,,,,,2800,,,EXP,,%,room humidity zone 4
+r,,z4Unknown29,,,,,2900,,,HEX:*,,,
+r,,z4Unknown2A,,,,,2A00,,,HEX:*,,,
+r,,z4Unknown2B,,,,,2B00,,,HEX:*,,,
+r,,z4Unknown2C,,,,,2C00,,,HEX:*,,,
+r,,z4Unknown2D,,,,,2D00,,,HEX:*,,,
+r,,z4Unknown2E,,,,,2E00,,,HEX:*,,,
+# ##### zone 5 #####,,,,,,,,,,,,,
+*r,,,,,,B524,02000304,,,IGN:4,,,
+*w,,,,,,B524,02010304,,,,,,
+r,,z5Unknown00,,,,,0000,,,HEX:*,,,
+r;w,,z5OpModeCooling,Cooling OpMode zone 5,,,,0100,,,opmode2,,,Cooling operation mode of zone 5
+r;w,,z5CoolingRoomTempDesiredTimeControlled,Desired Cooling Room Temperature zone 5 time controlled,,,,0200,,,tempv,,,manual controlled desired cooling room temperature for zone 5
+r;w,,z5HolidayStartDate,,,,,0300,,,hfrom,,,start date of holidays for zone 5
+r;w,,z5HolidayEndDate,,,,,0400,,,hto,,,end date of holidays for zone 5
+r;w,,z5HolidayTemp,Holiday Period Target Temperature zone 5,,,,0500,,,tempv,,,holiday setpoint for zone 5
+r;w,,z5OpModeHeating,Heating OpMode zone 5,,,,0600,,,opmode2,,,Heating operation mode of zone 5
+r;w,,z5QuickVetoTemp,Quick Veto Temperature zone 5,,,,0800,,,tempv,,,manual override setpoint for zone 5
+r;w,,z5SetBackTemp,Set Back Temperature zone 5 (time controlled heating),,,,0900,,,tempv,,,set back setpoint for zone 5
+r;w,,z5SFMode,SFMode zone 5,,,,0E00,,,sfmode,,,modes 2=party 4=onedayaway 5=onedayhome officially not supported in VRC720
+r,,z5RoomTemp,Actual Room Temperature zone 5,,,,0F00,,,tempv,,,Actual Room Temperature zone 5
+r,,z5Unknown10,,,,,1000,,,HEX:*,,,
+r,,z5Unknown11,,,,,1100,,,HEX:*,,,
+r,,z5ValveStatus,Valve Status zone 5,,,,1200,,,UCH,,,valve status of zone 5
+r;w,,z5RoomZoneMapping,Raumregler Zuordnung zone 5,,,,1300,,,zmapping,,,configures which controller (VRC720 or one of VR92) is assigned to zone 5
+r,,z5ActualHeatingRoomTempDesired,Actual Desired Heating Room Temperature zone 5,,,,1400,,,tempv,,,current heating room setpoint considering all basic conditions passed to the control algorithms (0 = heating inactive)
+r,,z5ActualCoolingRoomTempDesired,Actual Desired Cooling Room Temperature zone 5,,,,1500,,,tempv,,,current cooling room setpoint considering all basic conditions passed to the control algorithms (99 = cooling inactive)
+r;w,,z5Shortname,Shortname zone 5,,,,1600,,,NTS:*,,,short name of zone 5
+r;w,,z5Name1,Name zone 5 Part 1,,,,1700,,,NTS:*,,,name zone 5 part 1  
+r;w,,z5Name2,Name zone 5 Part 2,,,,1800,,,NTS:*,,,name zone 5 part 2
+r,,z5Unknown19,,,,,1900,,,HEX:*,,,
+r,,z5Unknown1A,,,,,1A00,,,HEX:*,,,
+r,,z5Status,,,,,1B00,,,zoneStatus,,,
+r,,z5Unknown1C,,,,,1C00,,,HEX:*,,,
+r;w,,z5QuickVetoEndTime,Quick Veto End Time zone 5,,,,1E00,,,HTI,,,manual override end time for zone 5
+r;w,,z5HolidayEndTime,,,,,2000,,,HTI,,,end time of holidays for zone 5
+r;w,,z5HolidayStartTime,,,,,2100,,,HTI,,,start time of holidays for zone 5
+r;w,,z5HeatingRoomTempDesiredManualControlled,Desired Heating Room Temperature zone 5 manual controlled,,,,2200,,,tempv,,,manual controlled desired heating room temperature for zone 5
+r;w,,z5CoolingRoomTempDesiredManualControlled,Desired Cooling Room Temperature zone 5 manual controlled,,,,2300,,,tempv,,,manual controlled desired cooling room temperature for zone 5
+r,,z5QuickVetoEndDate,end date of Quick Veto mode zone 5,,,,2400,,,date,,,Quick Veto mode end date zone 5
+r,,z5Unknown25,,,,,2500,,,HEX:*,,,
+r;w,,z5QuickVetoDuration,Duration of Quick Veto mode in Hours zone 5,,,,2600,,,EXP,,,valid values are 0.5-12 in 0.5 increments (default 3) writing enables quick veto mode
+r,,z5Unknown27,,,,,2700,,,HEX:*,,,
+r,,z5RoomHumidity,,,,,2800,,,EXP,,%,room humidity zone 5
+r,,z5Unknown29,,,,,2900,,,HEX:*,,,
+r,,z5Unknown2A,,,,,2A00,,,HEX:*,,,
+r,,z5Unknown2B,,,,,2B00,,,HEX:*,,,
+r,,z5Unknown2C,,,,,2C00,,,HEX:*,,,
+r,,z5Unknown2D,,,,,2D00,,,HEX:*,,,
+r,,z5Unknown2E,,,,,2E00,,,HEX:*,,,
+# ##### zone 6 #####,,,,,,,,,,,,,
+*r,,,,,,B524,02000305,,,IGN:4,,,
+*w,,,,,,B524,02010305,,,,,,
+r,,z6Unknown00,,,,,0000,,,HEX:*,,,
+r;w,,z6OpModeCooling,Cooling OpMode zone 6,,,,0100,,,opmode2,,,Cooling operation mode of zone 6
+r;w,,z6CoolingRoomTempDesiredTimeControlled,Desired Cooling Room Temperature zone 6 time controlled,,,,0200,,,tempv,,,manual controlled desired cooling room temperature for zone 6
+r;w,,z6HolidayStartDate,,,,,0300,,,hfrom,,,start date of holidays for zone 6
+r;w,,z6HolidayEndDate,,,,,0400,,,hto,,,end date of holidays for zone 6
+r;w,,z6HolidayTemp,Holiday Period Target Temperature zone 6,,,,0500,,,tempv,,,holiday setpoint for zone 6
+r;w,,z6OpModeHeating,Heating OpMode zone 6,,,,0600,,,opmode2,,,Heating operation mode of zone 6
+r;w,,z6QuickVetoTemp,Quick Veto Temperature zone 6,,,,0800,,,tempv,,,manual override setpoint for zone 6
+r;w,,z6SetBackTemp,Set Back Temperature zone 6 (time controlled heating),,,,0900,,,tempv,,,set back setpoint for zone 6
+r;w,,z6SFMode,SFMode zone 6,,,,0E00,,,sfmode,,,modes 2=party 4=onedayaway 5=onedayhome officially not supported in VRC720
+r,,z6RoomTemp,Actual Room Temperature zone 6,,,,0F00,,,tempv,,,Actual Room Temperature zone 6
+r,,z6Unknown10,,,,,1000,,,HEX:*,,,
+r,,z6Unknown11,,,,,1100,,,HEX:*,,,
+r,,z6ValveStatus,Valve Status zone 6,,,,1200,,,UCH,,,valve status of zone 6
+r;w,,z6RoomZoneMapping,Raumregler Zuordnung zone 6,,,,1300,,,zmapping,,,configures which controller (VRC720 or one of VR92) is assigned to zone 6
+r,,z6ActualHeatingRoomTempDesired,Actual Desired Heating Room Temperature zone 6,,,,1400,,,tempv,,,current heating room setpoint considering all basic conditions passed to the control algorithms (0 = heating inactive)
+r,,z6ActualCoolingRoomTempDesired,Actual Desired Cooling Room Temperature zone 6,,,,1500,,,tempv,,,current cooling room setpoint considering all basic conditions passed to the control algorithms (99 = cooling inactive)
+r;w,,z6Shortname,Shortname zone 6,,,,1600,,,NTS:*,,,short name of zone 6
+r;w,,z6Name1,Name zone 6 Part 1,,,,1700,,,NTS:*,,,name zone 6 part 1  
+r;w,,z6Name2,Name zone 6 Part 2,,,,1800,,,NTS:*,,,name zone 6 part 2
+r,,z6Unknown19,,,,,1900,,,HEX:*,,,
+r,,z6Unknown1A,,,,,1A00,,,HEX:*,,,
+r,,z6Status,,,,,1B00,,,zoneStatus,,,
+r,,z6Unknown1C,,,,,1C00,,,HEX:*,,,
+r;w,,z6QuickVetoEndTime,Quick Veto End Time zone 6,,,,1E00,,,HTI,,,manual override end time for zone 6
+r;w,,z6HolidayEndTime,,,,,2000,,,HTI,,,end time of holidays for zone 6
+r;w,,z6HolidayStartTime,,,,,2100,,,HTI,,,start time of holidays for zone 6
+r;w,,z6HeatingRoomTempDesiredManualControlled,Desired Heating Room Temperature zone 6 manual controlled,,,,2200,,,tempv,,,manual controlled desired heating room temperature for zone 6
+r;w,,z6CoolingRoomTempDesiredManualControlled,Desired Cooling Room Temperature zone 6 manual controlled,,,,2300,,,tempv,,,manual controlled desired cooling room temperature for zone 6
+r,,z6QuickVetoEndDate,end date of Quick Veto mode zone 6,,,,2400,,,date,,,Quick Veto mode end date zone 6
+r,,z6Unknown25,,,,,2500,,,HEX:*,,,
+r;w,,z6QuickVetoDuration,Duration of Quick Veto mode in Hours zone 6,,,,2600,,,EXP,,,valid values are 0.5-12 in 0.5 increments (default 3) writing enables quick veto mode
+r,,z6Unknown27,,,,,2700,,,HEX:*,,,
+r,,z6RoomHumidity,,,,,2800,,,EXP,,%,room humidity zone 6
+r,,z6Unknown29,,,,,2900,,,HEX:*,,,
+r,,z6Unknown2A,,,,,2A00,,,HEX:*,,,
+r,,z6Unknown2B,,,,,2B00,,,HEX:*,,,
+r,,z6Unknown2C,,,,,2C00,,,HEX:*,,,
+r,,z6Unknown2D,,,,,2D00,,,HEX:*,,,
+r,,z6Unknown2E,,,,,2E00,,,HEX:*,,,
+# ##### zone 7 #####,,,,,,,,,,,,,
+*r,,,,,,B524,02000306,,,IGN:4,,,
+*w,,,,,,B524,02010306,,,,,,
+r,,z7Unknown00,,,,,0000,,,HEX:*,,,
+r;w,,z7OpModeCooling,Cooling OpMode zone 7,,,,0100,,,opmode2,,,Cooling operation mode of zone 7
+r;w,,z7CoolingRoomTempDesiredTimeControlled,Desired Cooling Room Temperature zone 7 time controlled,,,,0200,,,tempv,,,manual controlled desired cooling room temperature for zone 7
+r;w,,z7HolidayStartDate,,,,,0300,,,hfrom,,,start date of holidays for zone 7
+r;w,,z7HolidayEndDate,,,,,0400,,,hto,,,end date of holidays for zone 7
+r;w,,z7HolidayTemp,Holiday Period Target Temperature zone 7,,,,0500,,,tempv,,,holiday setpoint for zone 7
+r;w,,z7OpModeHeating,Heating OpMode zone 7,,,,0600,,,opmode2,,,Heating operation mode of zone 7
+r;w,,z7QuickVetoTemp,Quick Veto Temperature zone 7,,,,0800,,,tempv,,,manual override setpoint for zone 7
+r;w,,z7SetBackTemp,Set Back Temperature zone 7 (time controlled heating),,,,0900,,,tempv,,,set back setpoint for zone 7
+r;w,,z7SFMode,SFMode zone 7,,,,0E00,,,sfmode,,,modes 2=party 4=onedayaway 5=onedayhome officially not supported in VRC720
+r,,z7RoomTemp,Actual Room Temperature zone 7,,,,0F00,,,tempv,,,Actual Room Temperature zone 7
+r,,z7Unknown10,,,,,1000,,,HEX:*,,,
+r,,z7Unknown11,,,,,1100,,,HEX:*,,,
+r,,z7ValveStatus,Valve Status zone 7,,,,1200,,,UCH,,,valve status of zone 7
+r;w,,z7RoomZoneMapping,Raumregler Zuordnung zone 7,,,,1300,,,zmapping,,,configures which controller (VRC720 or one of VR92) is assigned to zone 7
+r,,z7ActualHeatingRoomTempDesired,Actual Desired Heating Room Temperature zone 7,,,,1400,,,tempv,,,current heating room setpoint considering all basic conditions passed to the control algorithms (0 = heating inactive)
+r,,z7ActualCoolingRoomTempDesired,Actual Desired Cooling Room Temperature zone 7,,,,1500,,,tempv,,,current cooling room setpoint considering all basic conditions passed to the control algorithms (99 = cooling inactive)
+r;w,,z7Shortname,Shortname zone 7,,,,1600,,,NTS:*,,,short name of zone 7
+r;w,,z7Name1,Name zone 7 Part 1,,,,1700,,,NTS:*,,,name zone 7 part 1  
+r;w,,z7Name2,Name zone 7 Part 2,,,,1800,,,NTS:*,,,name zone 7 part 2
+r,,z7Unknown19,,,,,1900,,,HEX:*,,,
+r,,z7Unknown1A,,,,,1A00,,,HEX:*,,,
+r,,z7Status,,,,,1B00,,,zoneStatus,,,
+r,,z7Unknown1C,,,,,1C00,,,HEX:*,,,
+r;w,,z7QuickVetoEndTime,Quick Veto End Time zone 7,,,,1E00,,,HTI,,,manual override end time for zone 7
+r;w,,z7HolidayEndTime,,,,,2000,,,HTI,,,end time of holidays for zone 7
+r;w,,z7HolidayStartTime,,,,,2100,,,HTI,,,start time of holidays for zone 7
+r;w,,z7HeatingRoomTempDesiredManualControlled,Desired Heating Room Temperature zone 7 manual controlled,,,,2200,,,tempv,,,manual controlled desired heating room temperature for zone 7
+r;w,,z7CoolingRoomTempDesiredManualControlled,Desired Cooling Room Temperature zone 7 manual controlled,,,,2300,,,tempv,,,manual controlled desired cooling room temperature for zone 7
+r,,z7QuickVetoEndDate,end date of Quick Veto mode zone 7,,,,2400,,,date,,,Quick Veto mode end date zone 7
+r,,z7Unknown25,,,,,2500,,,HEX:*,,,
+r;w,,z7QuickVetoDuration,Duration of Quick Veto mode in Hours zone 7,,,,2600,,,EXP,,,valid values are 0.5-12 in 0.5 increments (default 3) writing enables quick veto mode
+r,,z7Unknown27,,,,,2700,,,HEX:*,,,
+r,,z7RoomHumidity,,,,,2800,,,EXP,,%,room humidity zone 7
+r,,z7Unknown29,,,,,2900,,,HEX:*,,,
+r,,z7Unknown2A,,,,,2A00,,,HEX:*,,,
+r,,z7Unknown2B,,,,,2B00,,,HEX:*,,,
+r,,z7Unknown2C,,,,,2C00,,,HEX:*,,,
+r,,z7Unknown2D,,,,,2D00,,,HEX:*,,,
+r,,z7Unknown2E,,,,,2E00,,,HEX:*,,,
+# ##### zone 8 #####,,,,,,,,,,,,,
+*r,,,,,,B524,02000307,,,IGN:4,,,
+*w,,,,,,B524,02010307,,,,,,
+r,,z8Unknown00,,,,,0000,,,HEX:*,,,
+r;w,,z8OpModeCooling,Cooling OpMode zone 8,,,,0100,,,opmode2,,,Cooling operation mode of zone 8
+r;w,,z8CoolingRoomTempDesiredTimeControlled,Desired Cooling Room Temperature zone 8 time controlled,,,,0200,,,tempv,,,manual controlled desired cooling room temperature for zone 8
+r;w,,z8HolidayStartDate,,,,,0300,,,hfrom,,,start date of holidays for zone 8
+r;w,,z8HolidayEndDate,,,,,0400,,,hto,,,end date of holidays for zone 8
+r;w,,z8HolidayTemp,Holiday Period Target Temperature zone 8,,,,0500,,,tempv,,,holiday setpoint for zone 8
+r;w,,z8OpModeHeating,Heating OpMode zone 8,,,,0600,,,opmode2,,,Heating operation mode of zone 8
+r;w,,z8QuickVetoTemp,Quick Veto Temperature zone 8,,,,0800,,,tempv,,,manual override setpoint for zone 8
+r;w,,z8SetBackTemp,Set Back Temperature zone 8 (time controlled heating),,,,0900,,,tempv,,,set back setpoint for zone 8
+r;w,,z8SFMode,SFMode zone 8,,,,0E00,,,sfmode,,,modes 2=party 4=onedayaway 5=onedayhome officially not supported in VRC720
+r,,z8RoomTemp,Actual Room Temperature zone 8,,,,0F00,,,tempv,,,Actual Room Temperature zone 8
+r,,z8Unknown10,,,,,1000,,,HEX:*,,,
+r,,z8Unknown11,,,,,1100,,,HEX:*,,,
+r,,z8ValveStatus,Valve Status zone 8,,,,1200,,,UCH,,,valve status of zone 8
+r;w,,z8RoomZoneMapping,Raumregler Zuordnung zone 8,,,,1300,,,zmapping,,,configures which controller (VRC720 or one of VR92) is assigned to zone 8
+r,,z8ActualHeatingRoomTempDesired,Actual Desired Heating Room Temperature zone 8,,,,1400,,,tempv,,,current heating room setpoint considering all basic conditions passed to the control algorithms (0 = heating inactive)
+r,,z8ActualCoolingRoomTempDesired,Actual Desired Cooling Room Temperature zone 8,,,,1500,,,tempv,,,current cooling room setpoint considering all basic conditions passed to the control algorithms (99 = cooling inactive)
+r;w,,z8Shortname,Shortname zone 8,,,,1600,,,NTS:*,,,short name of zone 8
+r;w,,z8Name1,Name zone 8 Part 1,,,,1700,,,NTS:*,,,name zone 8 part 1  
+r;w,,z8Name2,Name zone 8 Part 2,,,,1800,,,NTS:*,,,name zone 8 part 2
+r,,z8Unknown19,,,,,1900,,,HEX:*,,,
+r,,z8Unknown1A,,,,,1A00,,,HEX:*,,,
+r,,z8Status,,,,,1B00,,,zoneStatus,,,
+r,,z8Unknown1C,,,,,1C00,,,HEX:*,,,
+r;w,,z8QuickVetoEndTime,Quick Veto End Time zone 8,,,,1E00,,,HTI,,,manual override end time for zone 8
+r;w,,z8HolidayEndTime,,,,,2000,,,HTI,,,end time of holidays for zone 8
+r;w,,z8HolidayStartTime,,,,,2100,,,HTI,,,start time of holidays for zone 8
+r;w,,z8HeatingRoomTempDesiredManualControlled,Desired Heating Room Temperature zone 8 manual controlled,,,,2200,,,tempv,,,manual controlled desired heating room temperature for zone 8
+r;w,,z8CoolingRoomTempDesiredManualControlled,Desired Cooling Room Temperature zone 8 manual controlled,,,,2300,,,tempv,,,manual controlled desired cooling room temperature for zone 8
+r,,z8QuickVetoEndDate,end date of Quick Veto mode zone 8,,,,2400,,,date,,,Quick Veto mode end date zone 8
+r,,z8Unknown25,,,,,2500,,,HEX:*,,,
+r;w,,z8QuickVetoDuration,Duration of Quick Veto mode in Hours zone 8,,,,2600,,,EXP,,,valid values are 0.5-12 in 0.5 increments (default 3) writing enables quick veto mode
+r,,z8Unknown27,,,,,2700,,,HEX:*,,,
+r,,z8RoomHumidity,,,,,2800,,,EXP,,%,room humidity zone 8
+r,,z8Unknown29,,,,,2900,,,HEX:*,,,
+r,,z8Unknown2A,,,,,2A00,,,HEX:*,,,
+r,,z8Unknown2B,,,,,2B00,,,HEX:*,,,
+r,,z8Unknown2C,,,,,2C00,,,HEX:*,,,
+r,,z8Unknown2D,,,,,2D00,,,HEX:*,,,
+r,,z8Unknown2E,,,,,2E00,,,HEX:*,,,
+# ##### zone 9 #####,,,,,,,,,,,,,
+*r,,,,,,B524,02000308,,,IGN:4,,,
+*w,,,,,,B524,02010308,,,,,,
+r,,z9Unknown00,,,,,0000,,,HEX:*,,,
+r;w,,z9OpModeCooling,Cooling OpMode zone 9,,,,0100,,,opmode2,,,Cooling operation mode of zone 9
+r;w,,z9CoolingRoomTempDesiredTimeControlled,Desired Cooling Room Temperature zone 9 time controlled,,,,0200,,,tempv,,,manual controlled desired cooling room temperature for zone 9
+r;w,,z9HolidayStartDate,,,,,0300,,,hfrom,,,start date of holidays for zone 9
+r;w,,z9HolidayEndDate,,,,,0400,,,hto,,,end date of holidays for zone 9
+r;w,,z9HolidayTemp,Holiday Period Target Temperature zone 9,,,,0500,,,tempv,,,holiday setpoint for zone 9
+r;w,,z9OpModeHeating,Heating OpMode zone 9,,,,0600,,,opmode2,,,Heating operation mode of zone 9
+r;w,,z9QuickVetoTemp,Quick Veto Temperature zone 9,,,,0800,,,tempv,,,manual override setpoint for zone 9
+r;w,,z9SetBackTemp,Set Back Temperature zone 9 (time controlled heating),,,,0900,,,tempv,,,set back setpoint for zone 9
+r;w,,z9SFMode,SFMode zone 9,,,,0E00,,,sfmode,,,modes 2=party 4=onedayaway 5=onedayhome officially not supported in VRC720
+r,,z9RoomTemp,Actual Room Temperature zone 9,,,,0F00,,,tempv,,,Actual Room Temperature zone 9
+r,,z9Unknown10,,,,,1000,,,HEX:*,,,
+r,,z9Unknown11,,,,,1100,,,HEX:*,,,
+r,,z9ValveStatus,Valve Status zone 9,,,,1200,,,UCH,,,valve status of zone 9
+r;w,,z9RoomZoneMapping,Raumregler Zuordnung zone 9,,,,1300,,,zmapping,,,configures which controller (VRC720 or one of VR92) is assigned to zone 9
+r,,z9ActualHeatingRoomTempDesired,Actual Desired Heating Room Temperature zone 9,,,,1400,,,tempv,,,current heating room setpoint considering all basic conditions passed to the control algorithms (0 = heating inactive)
+r,,z9ActualCoolingRoomTempDesired,Actual Desired Cooling Room Temperature zone 9,,,,1500,,,tempv,,,current cooling room setpoint considering all basic conditions passed to the control algorithms (99 = cooling inactive)
+r;w,,z9Shortname,Shortname zone 9,,,,1600,,,NTS:*,,,short name of zone 9
+r;w,,z9Name1,Name zone 9 Part 1,,,,1700,,,NTS:*,,,name zone 9 part 1  
+r;w,,z9Name2,Name zone 9 Part 2,,,,1800,,,NTS:*,,,name zone 9 part 2
+r,,z9Unknown19,,,,,1900,,,HEX:*,,,
+r,,z9Unknown1A,,,,,1A00,,,HEX:*,,,
+r,,z9Status,,,,,1B00,,,zoneStatus,,,
+r,,z9Unknown1C,,,,,1C00,,,HEX:*,,,
+r;w,,z9QuickVetoEndTime,Quick Veto End Time zone 9,,,,1E00,,,HTI,,,manual override end time for zone 9
+r;w,,z9HolidayEndTime,,,,,2000,,,HTI,,,end time of holidays for zone 9
+r;w,,z9HolidayStartTime,,,,,2100,,,HTI,,,start time of holidays for zone 9
+r;w,,z9HeatingRoomTempDesiredManualControlled,Desired Heating Room Temperature zone 9 manual controlled,,,,2200,,,tempv,,,manual controlled desired heating room temperature for zone 9
+r;w,,z9CoolingRoomTempDesiredManualControlled,Desired Cooling Room Temperature zone 9 manual controlled,,,,2300,,,tempv,,,manual controlled desired cooling room temperature for zone 9
+r,,z9QuickVetoEndDate,end date of Quick Veto mode zone 9,,,,2400,,,date,,,Quick Veto mode end date zone 9
+r,,z9Unknown25,,,,,2500,,,HEX:*,,,
+r;w,,z9QuickVetoDuration,Duration of Quick Veto mode in Hours zone 9,,,,2600,,,EXP,,,valid values are 0.5-12 in 0.5 increments (default 3) writing enables quick veto mode
+r,,z9Unknown27,,,,,2700,,,HEX:*,,,
+r,,z9RoomHumidity,,,,,2800,,,EXP,,%,room humidity zone 9
+r,,z9Unknown29,,,,,2900,,,HEX:*,,,
+r,,z9Unknown2A,,,,,2A00,,,HEX:*,,,
+r,,z9Unknown2B,,,,,2B00,,,HEX:*,,,
+r,,z9Unknown2C,,,,,2C00,,,HEX:*,,,
+r,,z9Unknown2D,,,,,2D00,,,HEX:*,,,
+r,,z9Unknown2E,,,,,2E00,,,HEX:*,,,
+# ##### Solar Circuit #####,,,,,,,,,,,,,
+*r,,,,,,B524,02000400,,,IGN:4,,,
+*w,,,,,,B524,02010400,,,,,,
+r,,SolarUnknown01,,,,,0100,,,HEX:*,,,
+r;w,,SolarPumpKick,,,,,0200,,,onoff,,,
+r,,SolarCollectorTemp,,,,,0300,,,tempv,,,
+r;w,,SolarMinCollectorTemp,,,,,0400,,,tempv,,,
+r;w,,SolarMaxCollectorTemp,,,,,0500,,,tempv,,,
+r,,SolarUnknown06,,,,,0600,,,HEX:*,,,
+r,,SolarYieldTemp,,,,,0700,,,tempv,,,
+r,,SolarPump,,,,,0800,,,onoff,,,
+r,,SolarUnknown09,,,,,0900,,,HEX:*,,,
+r,,SolarPumpHours,,,,,0B00,,,hoursum,,,
+# ##### Solar Cylinder 1 #####,,,,,,,,,,,,,
+*r,,,,,,B524,02000500,,,IGN:4,,,
+*w,,,,,,B524,02010500,,,,,,
+r;w,,SolarCyl1MaxTemp,,,,,0100,,,tempv,,,maximum cylinder charging temperature (BottomTemp sensor)
+r;w,,SolarCyl1SwitchOnDifferential,,,,,0200,,,EXP,,K,charge if the temperature difference between the cylinder temperature sensor at the bottom and the collector temperature sensor is greater
+r;w,,SolarCyl1SwitchOffDifferential,,,,,0300,,,EXP,,K,turn charge off if temperature difference between the bottom cylinder temperature sensor and the collector temperature sensor is smaller
+r,,SolarCyl1BottomTemp,,,,,0400,,,tempv,,,bottom cylinder temperature sensor
+# ##### Room humidity #####,,,,,,,,,,,,,
+*r,,,,,,B524,06000901,,,IGN:4,,,
+r,,RoomHumidity,room humidity shown by regulator,,,,0700,,,exp,,,room humidity shown by regulator
+r,,RoomTemp,room temperature shown by regulator,,,,0F00,,,exp,,,room temperature shown by regulator
+# ##### timers #####,,,,,,,,,,,,,
+*r,,,,,,,,,,,,,
+r,,unknownValue.a0,(3Zones;HWC&CC = constant value. General configuration?),,,B555,a0,,,HEX:*,,,First = Zones maybe? Rest unknown; needs some other configured ctlv2
+# Timers hot water,,,,,,,,,,,,,
+*r,,,,,,B555,a50002,,,,,,
+*w,,,,,,B555,a60002,,,,,,
+r,,hwcTimer.Config,timer Configuration(static atm? describes featue set?),,,B555,a30002,,,HEX:9,,,Configuration
+r,,hwcTimer.TimeSlotsPerWeekday,Configured slot count for each weekday,,,B555,a40002,,,slotCountWeek,,,Amount of configured slots per weekday
+r,,hwcTimer.Monday,timer monday read,,,,00,index,m,UCH,,,,,,rTimeSlotWithoutTemp
+w,,hwcTimer.Monday,timer monday write,,,,00,,,wTimeSlotWithoutTemp,,,
+r,,hwcTimer.Tuesday,timer tuesday read,,,,01,index,m,UCH,,,,,,rTimeSlotWithoutTemp
+w,,hwcTimer.Tuesday,timer tuesday write,,,,01,,,wTimeSlotWithoutTemp,,,
+r,,hwcTimer.Wednesday,timer wednesday read,,,,02,index,m,UCH,,,,,,rTimeSlotWithoutTemp
+w,,hwcTimer.Wednesday,timer wednesday write,,,,02,,,wTimeSlotWithoutTemp,,,
+r,,hwcTimer.Thursday,timer thursday read,,,,03,index,m,UCH,,,,,,rTimeSlotWithoutTemp
+w,,hwcTimer.Thursday,timer thursday write,,,,03,,,wTimeSlotWithoutTemp,,,
+r,,hwcTimer.Friday,timer friday read,,,,04,index,m,UCH,,,,,,rTimeSlotWithoutTemp
+w,,hwcTimer.Friday,timer friday write,,,,04,,,wTimeSlotWithoutTemp,,,
+r,,hwcTimer.Saturday,timer saturday read,,,,05,index,m,UCH,,,,,,rTimeSlotWithoutTemp
+w,,hwcTimer.Saturday,timer saturday write,,,,05,,,wTimeSlotWithoutTemp,,,
+r,,hwcTimer.Sunday,timer sunday read,,,,06,index,m,UCH,,,,,,rTimeSlotWithoutTemp
+w,,hwcTimer.Sunday,timer sunday write,,,,06,,,wTimeSlotWithoutTemp,,,
+# Timers circulation pump,,,,,,,,,,,,,
+*r,,,,,,B555,a50003,,,,,,
+*w,,,,,,B555,a60003,,,,,,
+r,,ccTimer.Config,timer Configuration(static atm? describes featue set?),,,B555,a30003,,,HEX:9,,,Configuration
+r,,ccTimer.TimeSlotsPerWeekday,Configured slot count for each weekday,,,B555,a40003,,,slotCountWeek,,,Amount of configured slots per weekday
+r,,ccTimer.Monday,timer monday read,,,,00,index,m,UCH,,,,,,rTimeSlotWithoutTemp
+w,,ccTimer.Monday,timer monday write,,,,00,,,wTimeSlotWithoutTemp,,,
+r,,ccTimer.Tuesday,timer tuesday read,,,,01,index,m,UCH,,,,,,rTimeSlotWithoutTemp
+w,,ccTimer.Tuesday,timer tuesday write,,,,01,,,wTimeSlotWithoutTemp,,,
+r,,ccTimer.Wednesday,timer wednesday read,,,,02,index,m,UCH,,,,,,rTimeSlotWithoutTemp
+w,,ccTimer.Wednesday,timer wednesday write,,,,02,,,wTimeSlotWithoutTemp,,,
+r,,ccTimer.Thursday,timer thursday read,,,,03,index,m,UCH,,,,,,rTimeSlotWithoutTemp
+w,,ccTimer.Thursday,timer thursday write,,,,03,,,wTimeSlotWithoutTemp,,,
+r,,ccTimer.Friday,timer friday read,,,,04,index,m,UCH,,,,,,rTimeSlotWithoutTemp
+w,,ccTimer.Friday,timer friday write,,,,04,,,wTimeSlotWithoutTemp,,,
+r,,ccTimer.Saturday,timer saturday read,,,,05,index,m,UCH,,,,,,rTimeSlotWithoutTemp
+w,,ccTimer.Saturday,timer saturday write,,,,05,,,wTimeSlotWithoutTemp,,,
+r,,ccTimer.Sunday,timer sunday read,,,,06,index,m,UCH,,,,,,rTimeSlotWithoutTemp
+w,,ccTimer.Sunday,timer sunday write,,,,06,,,wTimeSlotWithoutTemp,,,
+# Timers silent mode,,,,,,,,,,,,,
+*r,,,,,,B555,a50004,,,,,,
+*w,,,,,,B555,a60004,,,,,,
+r,,silentTimer.Config,timer Configuration(static atm? describes featue set?),,,B555,a30004,,,HEX:9,,,Configuration
+r,,silentTimer.TimeSlotsPerWeekday,Configured slot count for each weekday,,,B555,a40004,,,slotCountWeek,,,Amount of configured slots per weekday
+r,,silentTimer.Monday,timer monday read,,,,00,index,m,UCH,,,,,,rTimeSlotWithoutTemp
+w,,silentTimer.Monday,timer monday write,,,,00,,,wTimeSlotWithoutTemp,,,
+r,,silentTimer.Tuesday,timer tuesday read,,,,01,index,m,UCH,,,,,,rTimeSlotWithoutTemp
+w,,silentTimer.Tuesday,timer tuesday write,,,,01,,,wTimeSlotWithoutTemp,,,
+r,,silentTimer.Wednesday,timer wednesday read,,,,02,index,m,UCH,,,,,,rTimeSlotWithoutTemp
+w,,silentTimer.Wednesday,timer wednesday write,,,,02,,,wTimeSlotWithoutTemp,,,
+r,,silentTimer.Thursday,timer thursday read,,,,03,index,m,UCH,,,,,,rTimeSlotWithoutTemp
+w,,silentTimer.Thursday,timer thursday write,,,,03,,,wTimeSlotWithoutTemp,,,
+r,,silentTimer.Friday,timer friday read,,,,04,index,m,UCH,,,,,,rTimeSlotWithoutTemp
+w,,silentTimer.Friday,timer friday write,,,,04,,,wTimeSlotWithoutTemp,,,
+r,,silentTimer.Saturday,timer saturday read,,,,05,index,m,UCH,,,,,,rTimeSlotWithoutTemp
+w,,silentTimer.Saturday,timer saturday write,,,,05,,,wTimeSlotWithoutTemp,,,
+r,,silentTimer.Sunday,timer sunday read,,,,06,index,m,UCH,,,,,,rTimeSlotWithoutTemp
+w,,silentTimer.Sunday,timer sunday write,,,,06,,,wTimeSlotWithoutTemp,,,
+# Heating timers zone 1,,,,,,,,,,,,,
+*r,,,,,,B555,a50000,,,,,,
+*w,,,,,,B555,a60000,,,,,,
+r,,z1HTimer.Config,timer heating Configuration(static atm? describes featue set?),,,B555,a30000,,,HEX:9,,,Configuration
+r,,z1HTimer.TimeSlotsPerWeekday,Configured slot count for each weekday,,,B555,a40000,,,slotCountWeek,,,Amount of configured slots per weekday
+r,,z1HTimer.Monday,timer heating monday read,,,,00,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z1HTimer.Monday,timer heating monday write,,,,00,,,wTimeSlotWithTemp,,,
+r,,z1HTimer.Tuesday,timer heating tuesday read,,,,01,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z1HTimer.Tuesday,timer heating tuesday write,,,,01,,,wTimeSlotWithTemp,,,
+r,,z1HTimer.Wednesday,timer heating wednesday read,,,,02,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z1HTimer.Wednesday,timer heating wednesday write,,,,02,,,wTimeSlotWithTemp,,,
+r,,z1HTimer.Thursday,timer heating thursday read,,,,03,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z1HTimer.Thursday,timer heating thursday write,,,,03,,,wTimeSlotWithTemp,,,
+r,,z1HTimer.Friday,timer heating friday read ,,,,04,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z1HTimer.Friday,timer heating friday write,,,,04,,,wTimeSlotWithTemp,,,
+r,,z1HTimer.Saturday,timer heating saturday read ,,,,05,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z1HTimer.Saturday,timer heating saturday write,,,,05,,,wTimeSlotWithTemp,,,
+r,,z1HTimer.Sunday,timer heating sunday read,,,,06,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z1HTimer.Sunday,timer heating sunday write,,,,06,,,wTimeSlotWithTemp,,,
+# Cooling timers zone 1,,,,,,,,,,,,,
+*r,,,,,,B555,a50001,,,,,,
+*w,,,,,,B555,a60001,,,,,,
+r,,z1CTimer.Config,timer cooling Configuration(static atm? describes featue set?),,,B555,a30001,,,HEX:9,,,Configuration
+r,,z1CTimer.TimeSlotsPerWeekday,Configured slot count for each weekday,,,B555,a40001,,,slotCountWeek,,,Amount of configured slots per weekday
+r,,z1CTimer.Monday,timer cooling monday read,,,,00,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z1CTimer.Monday,timer cooling monday write,,,,00,,,wTimeSlotWithoutTemp,,,
+r,,z1CTimer.Tuesday,timer cooling tuesday read,,,,01,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z1CTimer.Tuesday,timer cooling tuesday write,,,,01,,,wTimeSlotWithoutTemp,,,
+r,,z1CTimer.Wednesday,timer cooling wednesday read,,,,02,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z1CTimer.Wednesday,timer cooling wednesday write,,,,02,,,wTimeSlotWithoutTemp,,,
+r,,z1CTimer.Thursday,timer cooling thursday read,,,,03,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z1CTimer.Thursday,timer cooling thursday write,,,,03,,,wTimeSlotWithoutTemp,,,
+r,,z1CTimer.Friday,timer cooling friday read,,,,04,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z1CTimer.Friday,timer cooling friday write,,,,04,,,wTimeSlotWithoutTemp,,,
+r,,z1CTimer.Saturday,timer cooling saturday read,,,,05,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z1CTimer.Saturday,timer cooling saturday write,,,,05,,,wTimeSlotWithoutTemp,,,
+r,,z1CTimer.Sunday,timer cooling sunday read,,,,06,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z1CTimer.Sunday,timer cooling sunday write,,,,06,,,wTimeSlotWithoutTemp,,,
+# Heating timers zone 2,,,,,,,,,,,,,
+*r,,,,,,B555,a50100,,,,,,
+*w,,,,,,B555,a60100,,,,,,
+r,,z2HTimer.Config,timer heating Configuration(static atm? describes featue set?),,,B555,a30100,,,HEX:9,,,Configuration
+r,,z2HTimer.TimeSlotsPerWeekday,Configured slot count for each weekday,,,B555,a40100,,,slotCountWeek,,,Amount of configured slots per weekday
+r,,z2HTimer.Monday,timer heating monday read,,,,00,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z2HTimer.Monday,timer heating monday write,,,,00,,,wTimeSlotWithTemp,,,
+r,,z2HTimer.Tuesday,timer heating tuesday read,,,,01,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z2HTimer.Tuesday,timer heating tuesday write,,,,01,,,wTimeSlotWithTemp,,,
+r,,z2HTimer.Wednesday,timer heating wednesday read,,,,02,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z2HTimer.Wednesday,timer heating wednesday write,,,,02,,,wTimeSlotWithTemp,,,
+r,,z2HTimer.Thursday,timer heating thursday read,,,,03,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z2HTimer.Thursday,timer heating thursday write,,,,03,,,wTimeSlotWithTemp,,,
+r,,z2HTimer.Friday,timer heating friday read ,,,,04,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z2HTimer.Friday,timer heating friday write,,,,04,,,wTimeSlotWithTemp,,,
+r,,z2HTimer.Saturday,timer heating saturday read ,,,,05,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z2HTimer.Saturday,timer heating saturday write,,,,05,,,wTimeSlotWithTemp,,,
+r,,z2HTimer.Sunday,timer heating sunday read,,,,06,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z2HTimer.Sunday,timer heating sunday write,,,,06,,,wTimeSlotWithTemp,,,
+# Cooling timers zone 2,,,,,,,,,,,,,
+*r,,,,,,B555,a50101,,,,,,
+*w,,,,,,B555,a60101,,,,,,
+r,,z2CTimer.Config,timer cooling Configuration(static atm? describes featue set?),,,B555,a30101,,,HEX:9,,,Configuration
+r,,z2CTimer.TimeSlotsPerWeekday,Configured slot count for each weekday,,,B555,a40101,,,slotCountWeek,,,Amount of configured slots per weekday
+r,,z2CTimer.Monday,timer cooling monday read,,,,00,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z2CTimer.Monday,timer cooling monday write,,,,00,,,wTimeSlotWithoutTemp,,,
+r,,z2CTimer.Tuesday,timer cooling tuesday read,,,,01,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z2CTimer.Tuesday,timer cooling tuesday write,,,,01,,,wTimeSlotWithoutTemp,,,
+r,,z2CTimer.Wednesday,timer cooling wednesday read,,,,02,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z2CTimer.Wednesday,timer cooling wednesday write,,,,02,,,wTimeSlotWithoutTemp,,,
+r,,z2CTimer.Thursday,timer cooling thursday read,,,,03,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z2CTimer.Thursday,timer cooling thursday write,,,,03,,,wTimeSlotWithoutTemp,,,
+r,,z2CTimer.Friday,timer cooling friday read,,,,04,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z2CTimer.Friday,timer cooling friday write,,,,04,,,wTimeSlotWithoutTemp,,,
+r,,z2CTimer.Saturday,timer cooling saturday read,,,,05,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z2CTimer.Saturday,timer cooling saturday write,,,,05,,,wTimeSlotWithoutTemp,,,
+r,,z2CTimer.Sunday,timer cooling sunday read,,,,06,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z2CTimer.Sunday,timer cooling sunday write,,,,06,,,wTimeSlotWithoutTemp,,,
+# Heating timers zone 3,,,,,,,,,,,,,
+*r,,,,,,B555,a50200,,,,,,
+*w,,,,,,B555,a60200,,,,,,
+r,,z3HTimer.Config,timer heating Configuration(static atm? describes featue set?),,,B555,a30200,,,HEX:9,,,Configuration
+r,,z3HTimer.TimeSlotsPerWeekday,Configured slot count for each weekday,,,B555,a40200,,,slotCountWeek,,,Amount of configured slots per weekday
+r,,z3HTimer.Monday,timer heating monday read,,,,00,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z3HTimer.Monday,timer heating monday write,,,,00,,,wTimeSlotWithTemp,,,
+r,,z3HTimer.Tuesday,timer heating tuesday read,,,,01,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z3HTimer.Tuesday,timer heating tuesday write,,,,01,,,wTimeSlotWithTemp,,,
+r,,z3HTimer.Wednesday,timer heating wednesday read,,,,02,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z3HTimer.Wednesday,timer heating wednesday write,,,,02,,,wTimeSlotWithTemp,,,
+r,,z3HTimer.Thursday,timer heating thursday read,,,,03,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z3HTimer.Thursday,timer heating thursday write,,,,03,,,wTimeSlotWithTemp,,,
+r,,z3HTimer.Friday,timer heating friday read ,,,,04,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z3HTimer.Friday,timer heating friday write,,,,04,,,wTimeSlotWithTemp,,,
+r,,z3HTimer.Saturday,timer heating saturday read ,,,,05,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z3HTimer.Saturday,timer heating saturday write,,,,05,,,wTimeSlotWithTemp,,,
+r,,z3HTimer.Sunday,timer heating sunday read,,,,06,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z3HTimer.Sunday,timer heating sunday write,,,,06,,,wTimeSlotWithTemp,,,
+# Cooling timers zone 3,,,,,,,,,,,,,
+*r,,,,,,B555,a50201,,,,,,
+*w,,,,,,B555,a60201,,,,,,
+r,,z3CTimer.Config,timer cooling Configuration(static atm? describes featue set?),,,B555,a30201,,,HEX:9,,,Configuration
+r,,z3CTimer.TimeSlotsPerWeekday,Configured slot count for each weekday,,,B555,a40201,,,slotCountWeek,,,Amount of configured slots per weekday
+r,,z3CTimer.Monday,timer cooling monday read,,,,00,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z3CTimer.Monday,timer cooling monday write,,,,00,,,wTimeSlotWithoutTemp,,,
+r,,z3CTimer.Tuesday,timer cooling tuesday read,,,,01,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z3CTimer.Tuesday,timer cooling tuesday write,,,,01,,,wTimeSlotWithoutTemp,,,
+r,,z3CTimer.Wednesday,timer cooling wednesday read,,,,02,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z3CTimer.Wednesday,timer cooling wednesday write,,,,02,,,wTimeSlotWithoutTemp,,,
+r,,z3CTimer.Thursday,timer cooling thursday read,,,,03,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z3CTimer.Thursday,timer cooling thursday write,,,,03,,,wTimeSlotWithoutTemp,,,
+r,,z3CTimer.Friday,timer cooling friday read,,,,04,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z3CTimer.Friday,timer cooling friday write,,,,04,,,wTimeSlotWithoutTemp,,,
+r,,z3CTimer.Saturday,timer cooling saturday read,,,,05,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z3CTimer.Saturday,timer cooling saturday write,,,,05,,,wTimeSlotWithoutTemp,,,
+r,,z3CTimer.Sunday,timer cooling sunday read,,,,06,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z3CTimer.Sunday,timer cooling sunday write,,,,06,,,wTimeSlotWithoutTemp,,,
+# Heating timers zone 4,,,,,,,,,,,,,
+*r,,,,,,B555,a50300,,,,,,
+*w,,,,,,B555,a60300,,,,,,
+r,,z4HTimer.Config,timer heating Configuration(static atm? describes featue set?),,,B555,a30300,,,HEX:9,,,Configuration
+r,,z4HTimer.TimeSlotsPerWeekday,Configured slot count for each weekday,,,B555,a40300,,,slotCountWeek,,,Amount of configured slots per weekday
+r,,z4HTimer.Monday,timer heating monday read,,,,00,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z4HTimer.Monday,timer heating monday write,,,,00,,,wTimeSlotWithTemp,,,
+r,,z4HTimer.Tuesday,timer heating tuesday read,,,,01,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z4HTimer.Tuesday,timer heating tuesday write,,,,01,,,wTimeSlotWithTemp,,,
+r,,z4HTimer.Wednesday,timer heating wednesday read,,,,02,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z4HTimer.Wednesday,timer heating wednesday write,,,,02,,,wTimeSlotWithTemp,,,
+r,,z4HTimer.Thursday,timer heating thursday read,,,,03,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z4HTimer.Thursday,timer heating thursday write,,,,03,,,wTimeSlotWithTemp,,,
+r,,z4HTimer.Friday,timer heating friday read ,,,,04,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z4HTimer.Friday,timer heating friday write,,,,04,,,wTimeSlotWithTemp,,,
+r,,z4HTimer.Saturday,timer heating saturday read ,,,,05,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z4HTimer.Saturday,timer heating saturday write,,,,05,,,wTimeSlotWithTemp,,,
+r,,z4HTimer.Sunday,timer heating sunday read,,,,06,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z4HTimer.Sunday,timer heating sunday write,,,,06,,,wTimeSlotWithTemp,,,
+# Cooling timers zone 4,,,,,,,,,,,,,
+*r,,,,,,B555,a50301,,,,,,
+*w,,,,,,B555,a60301,,,,,,
+r,,z4CTimer.Config,timer cooling Configuration(static atm? describes featue set?),,,B555,a30301,,,HEX:9,,,Configuration
+r,,z4CTimer.TimeSlotsPerWeekday,Configured slot count for each weekday,,,B555,a40301,,,slotCountWeek,,,Amount of configured slots per weekday
+r,,z4CTimer.Monday,timer cooling monday read,,,,00,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z4CTimer.Monday,timer cooling monday write,,,,00,,,wTimeSlotWithoutTemp,,,
+r,,z4CTimer.Tuesday,timer cooling tuesday read,,,,01,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z4CTimer.Tuesday,timer cooling tuesday write,,,,01,,,wTimeSlotWithoutTemp,,,
+r,,z4CTimer.Wednesday,timer cooling wednesday read,,,,02,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z4CTimer.Wednesday,timer cooling wednesday write,,,,02,,,wTimeSlotWithoutTemp,,,
+r,,z4CTimer.Thursday,timer cooling thursday read,,,,03,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z4CTimer.Thursday,timer cooling thursday write,,,,03,,,wTimeSlotWithoutTemp,,,
+r,,z4CTimer.Friday,timer cooling friday read,,,,04,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z4CTimer.Friday,timer cooling friday write,,,,04,,,wTimeSlotWithoutTemp,,,
+r,,z4CTimer.Saturday,timer cooling saturday read,,,,05,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z4CTimer.Saturday,timer cooling saturday write,,,,05,,,wTimeSlotWithoutTemp,,,
+r,,z4CTimer.Sunday,timer cooling sunday read,,,,06,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z4CTimer.Sunday,timer cooling sunday write,,,,06,,,wTimeSlotWithoutTemp,,,
+# Heating timers zone 5,,,,,,,,,,,,,
+*r,,,,,,B555,a50400,,,,,,
+*w,,,,,,B555,a60400,,,,,,
+r,,z5HTimer.Config,timer heating Configuration(static atm? describes featue set?),,,B555,a30400,,,HEX:9,,,Configuration
+r,,z5HTimer.TimeSlotsPerWeekday,Configured slot count for each weekday,,,B555,a40400,,,slotCountWeek,,,Amount of configured slots per weekday
+r,,z5HTimer.Monday,timer heating monday read,,,,00,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z5HTimer.Monday,timer heating monday write,,,,00,,,wTimeSlotWithTemp,,,
+r,,z5HTimer.Tuesday,timer heating tuesday read,,,,01,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z5HTimer.Tuesday,timer heating tuesday write,,,,01,,,wTimeSlotWithTemp,,,
+r,,z5HTimer.Wednesday,timer heating wednesday read,,,,02,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z5HTimer.Wednesday,timer heating wednesday write,,,,02,,,wTimeSlotWithTemp,,,
+r,,z5HTimer.Thursday,timer heating thursday read,,,,03,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z5HTimer.Thursday,timer heating thursday write,,,,03,,,wTimeSlotWithTemp,,,
+r,,z5HTimer.Friday,timer heating friday read ,,,,04,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z5HTimer.Friday,timer heating friday write,,,,04,,,wTimeSlotWithTemp,,,
+r,,z5HTimer.Saturday,timer heating saturday read ,,,,05,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z5HTimer.Saturday,timer heating saturday write,,,,05,,,wTimeSlotWithTemp,,,
+r,,z5HTimer.Sunday,timer heating sunday read,,,,06,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z5HTimer.Sunday,timer heating sunday write,,,,06,,,wTimeSlotWithTemp,,,
+# Cooling timers zone 5,,,,,,,,,,,,,
+*r,,,,,,B555,a50401,,,,,,
+*w,,,,,,B555,a60401,,,,,,
+r,,z5CTimer.Config,timer cooling Configuration(static atm? describes featue set?),,,B555,a30401,,,HEX:9,,,Configuration
+r,,z5CTimer.TimeSlotsPerWeekday,Configured slot count for each weekday,,,B555,a40401,,,slotCountWeek,,,Amount of configured slots per weekday
+r,,z5CTimer.Monday,timer cooling monday read,,,,00,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z5CTimer.Monday,timer cooling monday write,,,,00,,,wTimeSlotWithoutTemp,,,
+r,,z5CTimer.Tuesday,timer cooling tuesday read,,,,01,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z5CTimer.Tuesday,timer cooling tuesday write,,,,01,,,wTimeSlotWithoutTemp,,,
+r,,z5CTimer.Wednesday,timer cooling wednesday read,,,,02,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z5CTimer.Wednesday,timer cooling wednesday write,,,,02,,,wTimeSlotWithoutTemp,,,
+r,,z5CTimer.Thursday,timer cooling thursday read,,,,03,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z5CTimer.Thursday,timer cooling thursday write,,,,03,,,wTimeSlotWithoutTemp,,,
+r,,z5CTimer.Friday,timer cooling friday read,,,,04,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z5CTimer.Friday,timer cooling friday write,,,,04,,,wTimeSlotWithoutTemp,,,
+r,,z5CTimer.Saturday,timer cooling saturday read,,,,05,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z5CTimer.Saturday,timer cooling saturday write,,,,05,,,wTimeSlotWithoutTemp,,,
+r,,z5CTimer.Sunday,timer cooling sunday read,,,,06,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z5CTimer.Sunday,timer cooling sunday write,,,,06,,,wTimeSlotWithoutTemp,,,
+# Heating timers zone 6,,,,,,,,,,,,,
+*r,,,,,,B555,a50500,,,,,,
+*w,,,,,,B555,a60500,,,,,,
+r,,z6HTimer.Config,timer heating Configuration(static atm? describes featue set?),,,B555,a30500,,,HEX:9,,,Configuration
+r,,z6HTimer.TimeSlotsPerWeekday,Configured slot count for each weekday,,,B555,a40500,,,slotCountWeek,,,Amount of configured slots per weekday
+r,,z6HTimer.Monday,timer heating monday read,,,,00,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z6HTimer.Monday,timer heating monday write,,,,00,,,wTimeSlotWithTemp,,,
+r,,z6HTimer.Tuesday,timer heating tuesday read,,,,01,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z6HTimer.Tuesday,timer heating tuesday write,,,,01,,,wTimeSlotWithTemp,,,
+r,,z6HTimer.Wednesday,timer heating wednesday read,,,,02,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z6HTimer.Wednesday,timer heating wednesday write,,,,02,,,wTimeSlotWithTemp,,,
+r,,z6HTimer.Thursday,timer heating thursday read,,,,03,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z6HTimer.Thursday,timer heating thursday write,,,,03,,,wTimeSlotWithTemp,,,
+r,,z6HTimer.Friday,timer heating friday read ,,,,04,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z6HTimer.Friday,timer heating friday write,,,,04,,,wTimeSlotWithTemp,,,
+r,,z6HTimer.Saturday,timer heating saturday read ,,,,05,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z6HTimer.Saturday,timer heating saturday write,,,,05,,,wTimeSlotWithTemp,,,
+r,,z6HTimer.Sunday,timer heating sunday read,,,,06,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z6HTimer.Sunday,timer heating sunday write,,,,06,,,wTimeSlotWithTemp,,,
+# Cooling timers zone 6,,,,,,,,,,,,,
+*r,,,,,,B555,a50501,,,,,,
+*w,,,,,,B555,a60501,,,,,,
+r,,z6CTimer.Config,timer cooling Configuration(static atm? describes featue set?),,,B555,a30501,,,HEX:9,,,Configuration
+r,,z6CTimer.TimeSlotsPerWeekday,Configured slot count for each weekday,,,B555,a40501,,,slotCountWeek,,,Amount of configured slots per weekday
+r,,z6CTimer.Monday,timer cooling monday read,,,,00,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z6CTimer.Monday,timer cooling monday write,,,,00,,,wTimeSlotWithoutTemp,,,
+r,,z6CTimer.Tuesday,timer cooling tuesday read,,,,01,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z6CTimer.Tuesday,timer cooling tuesday write,,,,01,,,wTimeSlotWithoutTemp,,,
+r,,z6CTimer.Wednesday,timer cooling wednesday read,,,,02,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z6CTimer.Wednesday,timer cooling wednesday write,,,,02,,,wTimeSlotWithoutTemp,,,
+r,,z6CTimer.Thursday,timer cooling thursday read,,,,03,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z6CTimer.Thursday,timer cooling thursday write,,,,03,,,wTimeSlotWithoutTemp,,,
+r,,z6CTimer.Friday,timer cooling friday read,,,,04,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z6CTimer.Friday,timer cooling friday write,,,,04,,,wTimeSlotWithoutTemp,,,
+r,,z6CTimer.Saturday,timer cooling saturday read,,,,05,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z6CTimer.Saturday,timer cooling saturday write,,,,05,,,wTimeSlotWithoutTemp,,,
+r,,z6CTimer.Sunday,timer cooling sunday read,,,,06,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z6CTimer.Sunday,timer cooling sunday write,,,,06,,,wTimeSlotWithoutTemp,,,
+# Heating timers zone 7,,,,,,,,,,,,,
+*r,,,,,,B555,a50600,,,,,,
+*w,,,,,,B555,a60600,,,,,,
+r,,z7HTimer.Config,timer heating Configuration(static atm? describes featue set?),,,B555,a30600,,,HEX:9,,,Configuration
+r,,z7HTimer.TimeSlotsPerWeekday,Configured slot count for each weekday,,,B555,a40600,,,slotCountWeek,,,Amount of configured slots per weekday
+r,,z7HTimer.Monday,timer heating monday read,,,,00,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z7HTimer.Monday,timer heating monday write,,,,00,,,wTimeSlotWithTemp,,,
+r,,z7HTimer.Tuesday,timer heating tuesday read,,,,01,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z7HTimer.Tuesday,timer heating tuesday write,,,,01,,,wTimeSlotWithTemp,,,
+r,,z7HTimer.Wednesday,timer heating wednesday read,,,,02,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z7HTimer.Wednesday,timer heating wednesday write,,,,02,,,wTimeSlotWithTemp,,,
+r,,z7HTimer.Thursday,timer heating thursday read,,,,03,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z7HTimer.Thursday,timer heating thursday write,,,,03,,,wTimeSlotWithTemp,,,
+r,,z7HTimer.Friday,timer heating friday read ,,,,04,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z7HTimer.Friday,timer heating friday write,,,,04,,,wTimeSlotWithTemp,,,
+r,,z7HTimer.Saturday,timer heating saturday read ,,,,05,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z7HTimer.Saturday,timer heating saturday write,,,,05,,,wTimeSlotWithTemp,,,
+r,,z7HTimer.Sunday,timer heating sunday read,,,,06,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z7HTimer.Sunday,timer heating sunday write,,,,06,,,wTimeSlotWithTemp,,,
+# Cooling timers zone 7,,,,,,,,,,,,,
+*r,,,,,,B555,a50601,,,,,,
+*w,,,,,,B555,a60601,,,,,,
+r,,z7CTimer.Config,timer cooling Configuration(static atm? describes featue set?),,,B555,a30601,,,HEX:9,,,Configuration
+r,,z7CTimer.TimeSlotsPerWeekday,Configured slot count for each weekday,,,B555,a40601,,,slotCountWeek,,,Amount of configured slots per weekday
+r,,z7CTimer.Monday,timer cooling monday read,,,,00,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z7CTimer.Monday,timer cooling monday write,,,,00,,,wTimeSlotWithoutTemp,,,
+r,,z7CTimer.Tuesday,timer cooling tuesday read,,,,01,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z7CTimer.Tuesday,timer cooling tuesday write,,,,01,,,wTimeSlotWithoutTemp,,,
+r,,z7CTimer.Wednesday,timer cooling wednesday read,,,,02,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z7CTimer.Wednesday,timer cooling wednesday write,,,,02,,,wTimeSlotWithoutTemp,,,
+r,,z7CTimer.Thursday,timer cooling thursday read,,,,03,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z7CTimer.Thursday,timer cooling thursday write,,,,03,,,wTimeSlotWithoutTemp,,,
+r,,z7CTimer.Friday,timer cooling friday read,,,,04,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z7CTimer.Friday,timer cooling friday write,,,,04,,,wTimeSlotWithoutTemp,,,
+r,,z7CTimer.Saturday,timer cooling saturday read,,,,05,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z7CTimer.Saturday,timer cooling saturday write,,,,05,,,wTimeSlotWithoutTemp,,,
+r,,z7CTimer.Sunday,timer cooling sunday read,,,,06,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z7CTimer.Sunday,timer cooling sunday write,,,,06,,,wTimeSlotWithoutTemp,,,
+# Heating timers zone 8,,,,,,,,,,,,,
+*r,,,,,,B555,a50700,,,,,,
+*w,,,,,,B555,a60700,,,,,,
+r,,z8HTimer.Config,timer heating Configuration(static atm? describes featue set?),,,B555,a30700,,,HEX:9,,,Configuration
+r,,z8HTimer.TimeSlotsPerWeekday,Configured slot count for each weekday,,,B555,a40700,,,slotCountWeek,,,Amount of configured slots per weekday
+r,,z8HTimer.Monday,timer heating monday read,,,,00,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z8HTimer.Monday,timer heating monday write,,,,00,,,wTimeSlotWithTemp,,,
+r,,z8HTimer.Tuesday,timer heating tuesday read,,,,01,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z8HTimer.Tuesday,timer heating tuesday write,,,,01,,,wTimeSlotWithTemp,,,
+r,,z8HTimer.Wednesday,timer heating wednesday read,,,,02,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z8HTimer.Wednesday,timer heating wednesday write,,,,02,,,wTimeSlotWithTemp,,,
+r,,z8HTimer.Thursday,timer heating thursday read,,,,03,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z8HTimer.Thursday,timer heating thursday write,,,,03,,,wTimeSlotWithTemp,,,
+r,,z8HTimer.Friday,timer heating friday read ,,,,04,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z8HTimer.Friday,timer heating friday write,,,,04,,,wTimeSlotWithTemp,,,
+r,,z8HTimer.Saturday,timer heating saturday read ,,,,05,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z8HTimer.Saturday,timer heating saturday write,,,,05,,,wTimeSlotWithTemp,,,
+r,,z8HTimer.Sunday,timer heating sunday read,,,,06,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z8HTimer.Sunday,timer heating sunday write,,,,06,,,wTimeSlotWithTemp,,,
+# Cooling timers zone 8,,,,,,,,,,,,,
+*r,,,,,,B555,a50701,,,,,,
+*w,,,,,,B555,a60701,,,,,,
+r,,z8CTimer.Config,timer cooling Configuration(static atm? describes featue set?),,,B555,a30701,,,HEX:9,,,Configuration
+r,,z8CTimer.TimeSlotsPerWeekday,Configured slot count for each weekday,,,B555,a40701,,,slotCountWeek,,,Amount of configured slots per weekday
+r,,z8CTimer.Monday,timer cooling monday read,,,,00,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z8CTimer.Monday,timer cooling monday write,,,,00,,,wTimeSlotWithoutTemp,,,
+r,,z8CTimer.Tuesday,timer cooling tuesday read,,,,01,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z8CTimer.Tuesday,timer cooling tuesday write,,,,01,,,wTimeSlotWithoutTemp,,,
+r,,z8CTimer.Wednesday,timer cooling wednesday read,,,,02,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z8CTimer.Wednesday,timer cooling wednesday write,,,,02,,,wTimeSlotWithoutTemp,,,
+r,,z8CTimer.Thursday,timer cooling thursday read,,,,03,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z8CTimer.Thursday,timer cooling thursday write,,,,03,,,wTimeSlotWithoutTemp,,,
+r,,z8CTimer.Friday,timer cooling friday read,,,,04,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z8CTimer.Friday,timer cooling friday write,,,,04,,,wTimeSlotWithoutTemp,,,
+r,,z8CTimer.Saturday,timer cooling saturday read,,,,05,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z8CTimer.Saturday,timer cooling saturday write,,,,05,,,wTimeSlotWithoutTemp,,,
+r,,z8CTimer.Sunday,timer cooling sunday read,,,,06,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z8CTimer.Sunday,timer cooling sunday write,,,,06,,,wTimeSlotWithoutTemp,,,
+# Heating timers zone 9,,,,,,,,,,,,,
+*r,,,,,,B555,a50800,,,,,,
+*w,,,,,,B555,a60800,,,,,,
+r,,z9HTimer.Config,timer heating Configuration(static atm? describes featue set?),,,B555,a30800,,,HEX:9,,,Configuration
+r,,z9HTimer.TimeSlotsPerWeekday,Configured slot count for each weekday,,,B555,a40800,,,slotCountWeek,,,Amount of configured slots per weekday
+r,,z9HTimer.Monday,timer heating monday read,,,,00,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z9HTimer.Monday,timer heating monday write,,,,00,,,wTimeSlotWithTemp,,,
+r,,z9HTimer.Tuesday,timer heating tuesday read,,,,01,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z9HTimer.Tuesday,timer heating tuesday write,,,,01,,,wTimeSlotWithTemp,,,
+r,,z9HTimer.Wednesday,timer heating wednesday read,,,,02,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z9HTimer.Wednesday,timer heating wednesday write,,,,02,,,wTimeSlotWithTemp,,,
+r,,z9HTimer.Thursday,timer heating thursday read,,,,03,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z9HTimer.Thursday,timer heating thursday write,,,,03,,,wTimeSlotWithTemp,,,
+r,,z9HTimer.Friday,timer heating friday read ,,,,04,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z9HTimer.Friday,timer heating friday write,,,,04,,,wTimeSlotWithTemp,,,
+r,,z9HTimer.Saturday,timer heating saturday read ,,,,05,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z9HTimer.Saturday,timer heating saturday write,,,,05,,,wTimeSlotWithTemp,,,
+r,,z9HTimer.Sunday,timer heating sunday read,,,,06,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z9HTimer.Sunday,timer heating sunday write,,,,06,,,wTimeSlotWithTemp,,,
+# Cooling timers zone 9,,,,,,,,,,,,,
+*r,,,,,,B555,a50801,,,,,,
+*w,,,,,,B555,a60801,,,,,,
+r,,z9CTimer.Config,timer cooling Configuration(static atm? describes featue set?),,,B555,a30801,,,HEX:9,,,Configuration
+r,,z9CTimer.TimeSlotsPerWeekday,Configured slot count for each weekday,,,B555,a40801,,,slotCountWeek,,,Amount of configured slots per weekday
+r,,z9CTimer.Monday,timer cooling monday read,,,,00,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z9CTimer.Monday,timer cooling monday write,,,,00,,,wTimeSlotWithoutTemp,,,
+r,,z9CTimer.Tuesday,timer cooling tuesday read,,,,01,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z9CTimer.Tuesday,timer cooling tuesday write,,,,01,,,wTimeSlotWithoutTemp,,,
+r,,z9CTimer.Wednesday,timer cooling wednesday read,,,,02,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z9CTimer.Wednesday,timer cooling wednesday write,,,,02,,,wTimeSlotWithoutTemp,,,
+r,,z9CTimer.Thursday,timer cooling thursday read,,,,03,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z9CTimer.Thursday,timer cooling thursday write,,,,03,,,wTimeSlotWithoutTemp,,,
+r,,z9CTimer.Friday,timer cooling friday read,,,,04,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z9CTimer.Friday,timer cooling friday write,,,,04,,,wTimeSlotWithoutTemp,,,
+r,,z9CTimer.Saturday,timer cooling saturday read,,,,05,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z9CTimer.Saturday,timer cooling saturday write,,,,05,,,wTimeSlotWithoutTemp,,,
+r,,z9CTimer.Sunday,timer cooling sunday read,,,,06,index,m,UCH,,,,,,rTimeSlotWithTemp
+w,,z9CTimer.Sunday,timer cooling sunday write,,,,06,,,wTimeSlotWithoutTemp,,,
+# broadcast,,,,,,,,,,,,,
+*r,broadcast,,,,,,,,,IGN:1,,,
+*b,broadcast,,,,FE,,,,,IGN:1,,,
+*w,broadcast,,,,FE,,,,,,,,
+#b,,NoiseReduction,noise reduction state,,,b508,,onoff,,onoff,,,
+# includes,,,,,,,,,,,,,
+!include,errors.inc,,,,,,,,,,,,
