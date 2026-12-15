@@ -1,0 +1,26 @@
+Business Source License 1.1
+
+License text copyright (c) 2017 MariaDB Corporation Ab, All Rights Reserved.
+"Business Source License" is a trademark of MariaDB Corporation Ab.
+
+Parameters
+
+Licensor:             Stadid (github.com/stadid/)
+Licensed Work:        Webcontrol
+Additional Use Grant: You may view and modify the Licensed Work for personal, non-commercial use only. Any actions aimed at bypassing, disabling, or circumventing license protection mechanisms are strictly prohibited.
+Change Date:          Two years after the first publicly available distribution of the specific version of the Licensed Work.
+Change License:       MIT License
+
+Terms
+
+The Licensor hereby grants you the right to copy, modify, create derivative works, redistribute, and make non-production use of the Licensed Work. The Licensor may make an Additional Use Grant, above, permitting limited production use.
+
+Effective on the Change Date, or the fourth anniversary of the first publicly available distribution of a specific version of the Licensed Work under this License, whichever comes first, the Licensor hereby grants you rights under the Change License, and this License shall no longer apply to that specific version.
+
+You must include a copy of this License in all copies or substantial portions of the Licensed Work, including all parameters above.
+
+Notice
+
+The Licensed Work is provided under the Business Source License 1.1, which restricts production use until the Change Date specified above. On that date, the Licensed Work becomes available under the Change License specified above.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
