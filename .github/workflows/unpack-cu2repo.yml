@@ -1,0 +1,75 @@
+name: Unpack Archive from cu2repo
+
+on:
+  push:
+    paths:
+      - 'cu2repo/*.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Process zip archives
+        run: |
+          shopt -s nullglob
+          zips=(cu2repo/*.zip)
+          
+          # Выход, если zip-файлов нет (например, при коммите удаления)
+          if [ ${#zips[@]} -eq 0 ]; then
+            echo "No zip files found."
+            exit 0
+          fi
+
+          mkdir -p src
+          TEMP_DIR=$(mktemp -d)
+
+          for zipfile in "${zips[@]}"; do
+            echo "Processing $zipfile..."
+            unzip -q "$zipfile" -d "$TEMP_DIR"
+
+            # 1. Обработка cgi-bin.tar.gz
+            if [ -f "$TEMP_DIR/cgi-bin.tar.gz" ]; then
+              echo "Updating src/cgi-bin..."
+              rm -rf src/cgi-bin
+              tar -xzf "$TEMP_DIR/cgi-bin.tar.gz" -C src/
+            fi
+
+            # 2. Обработка html.tar.gz
+            if [ -f "$TEMP_DIR/html.tar.gz" ]; then
+              echo "Updating src/html..."
+              rm -rf src/html
+              tar -xzf "$TEMP_DIR/html.tar.gz" -C src/
+            fi
+
+            # 3. Обработка ebusd_config.zip
+            if [ -f "$TEMP_DIR/ebusd_config.zip" ]; then
+              echo "Updating src/ebusd_config..."
+              rm -rf src/ebusd_config
+              mkdir -p src/ebusd_config
+              unzip -q "$TEMP_DIR/ebusd_config.zip" -d src/ebusd_config/
+            fi
+
+            # Удаляем обработанный архив из cu2repo и очищаем временную папку
+            rm -f "$zipfile"
+            rm -rf "$TEMP_DIR"/*
+          done
+
+          rm -rf "$TEMP_DIR"
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-unpack archive to src and clean cu2repo"
+            git push
+          else
+            echo "No changes to commit."
+          fi
