@@ -1,0 +1,108 @@
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd#setwindows" name="applytimewindows" $form_pageloader_js>
+<input type='hidden' name="exec" value="regulator">
+<input type='hidden' name="todo" value="managetimeprog">
+<input type='hidden' name="subaction" value="savetimewindows">
+<input type='hidden' name="zone" value="circ">
+<center>
+<h4>Циркуляция горячей воды<br>(ГВС)</h4>
+<img src="/i/circ.svg" width="80" height="80">
+<a name="setwindows"></a>
+</center>
+<h4>Настройка временных окон циркуляции горячей воды</h4>
+<p class="errtext"><small><img src='/i/error.svg' height='12' width='12'>&nbsp;&nbsp;<strong>ОБРАТИТЕ ВНИМАНИЕ</strong><br>
+Установленный ниже график работы применяется только если режим приготовление горячей воды установлен в "АВТО". Если режим приготовления горячей воды установлен во "ВКЛ", то насос циркуляции всегда включен. Если режим приготовления горячей воды установлен в "ВЫКЛ", то насос циркуляции всегда выключен.</strong></small></p>
+<p><small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> для каждого дня недели можно создать до трех временных окон, внутри которых насос циркуляции горячей воды будет включен. В остальное время дня насос будет выключен. Выберите ниже желаемое время начала и завершения для каждого окна, а затем поставьте галочки для тех дней недели, к которым Вы хотите применить выбранное расписание. Временные окна не должны пересекаться! Для редактирования временных окон желаемого дня недели нажмите на его название.<br> 
+<br><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> чтобы удалить все временные окна для выбранных дней, поставьте время начала и конца 24:00 для всех временных окон. Для удаления единичного временного окна оставьте время начала и завершения окна пустыми.</small></p>
+<table style="margin-bottom:0.5rem">
+  <tbody>
+	<tr>
+		<td colspan="2" style="border-bottom: none">
+		<strong><small>Циркуляция ВКЛ.</small></strong>
+		</td>
+	
+		<td style="border-bottom: none">
+		<strong><small>НАЧАЛО</small></strong>
+		</td>
+	
+		<td style="border-bottom: none">
+		<strong><small>КОНЕЦ</small></strong>
+		</td>
+	</tr>
+	<tr>
+		<td style="border-bottom: none">
+		<img src="/i/day.png" width="19" height="19">
+		</td>
+		
+		<td style="border-bottom: none">
+		<strong>ОКНО 1</strong>
+		</td>
+
+		<td style="border-bottom: none">
+		<select name="timeslot1_start">
+		<option value=""></option>
+		$time_selection_html_w1s
+		</select>
+		</td>
+
+		<td style="border-bottom: none">
+		<select name="timeslot1_end">
+		<option value=""></option>
+		$time_selection_html_w1e
+		</select>
+		</td>
+	</tr>
+	<tr>
+		<td style="border-bottom: none">
+		<img src="/i/day.png" width="19" height="19">
+		</td>
+		
+		<td style="border-bottom: none">
+		<strong>ОКНО 2</strong>
+		</td>
+
+		<td style="border-bottom: none">
+		<select name="timeslot2_start">
+		<option value=""></option>
+		$time_selection_html_w2s
+		</select>
+		</td>
+
+		<td style="border-bottom: none">
+		<select name="timeslot2_end">
+		<option value=""></option>
+		$time_selection_html_w2e
+		</select>
+		</td>
+	</tr>
+	<tr>
+		<td style="border-bottom: none">
+		<img src="/i/day.png" width="19" height="19">
+		</td>
+		
+		<td style="border-bottom: none">
+		<strong>ОКНО 3</strong>
+		</td>
+
+		<td style="border-bottom: none">
+		<select name="timeslot3_start">
+		<option value=""></option>
+		$time_selection_html_w3s
+		</select>
+		</td>
+
+		<td style="border-bottom: none">
+		<select name="timeslot3_end">
+		<option value=""></option>
+		$time_selection_html_w3e
+		</select>
+		</td>
+	</tr>
+  </tbody>
+</table>
+$err_message
+<p><a href="/cgi-bin/webcontrol.cgi?exec=regulator&todo=managetimeprog&zone=circ&rnd=$rnd" $link_pageloader_js>перечитать временные окна из регулятора</a></p>
+<p><input type="checkbox" name="all" value="yes" onclick="javascript:checkall('applytimewindows',this.checked)">&nbsp;&nbsp;установить / снять все галочки</p>
+$time_windows_html
+<input class="button" type="submit" value="применить временные окна"$disable_savewindows>	
+</form>
+<p></p>

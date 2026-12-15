@@ -1,0 +1,35 @@
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd">
+<input type='hidden' name="exec" value="regulator">
+<input type='hidden' name="todo" value="heatcurveautomation">
+<input type='hidden' name="subaction" value="saveconditions">
+<input type='hidden' name="hcnumber" value="$this_hcnumber">
+<h4>Редактирование условий смены отопительной кривой</h4>
+<p><strong>Контур $this_hcnumber</strong><br><a href="/cgi-bin/webcontrol.cgi?exec=regulator&todo=heatcurveautomation&rnd=$rnd" $link_pageloader_js>вернуться к списку условий</a></p>
+<p><small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> задание условий смены отопительной кривой проиллюстрировано на схеме, размещенной ниже. Для двух значений кривой и одной уличной температуре при переходе через которую изменяется отопительная кривая необходимо заполнить следующие поля: <strong>кривая 1, T1, кривая 2</strong>. Если необходимо изменять отопительную кривую в трех диапазонах уличной температуры, то необходимо заполнить все поля. Обратите внимание, значение <strong>T2</strong> должно быть больше <strong>T1</strong>.</small></p>
+<p><img src="/i/heatcurve_automation.svg" width="300" height="100"></p>
+<hr style="margin-bottom:1.6rem; margin-top:0rem">
+<h5 style="margin-bottom:0rem;"><strong>Текущие настройки</strong></h5>
+<p><a href="/cgi-bin/webcontrol.cgi?exec=regulator&todo=heatcurveautomation&subaction=deleteconditions&hcnumber=$this_hcnumber&rnd=$rnd" class="errtext"  onClick="JavaScript:if(confirm('Удалить настройки?')){$pageloader_js;}else{return false;}">удалить</a></p>
+<label>кривая 1</label>
+<select name="heatcurve1">
+$heat_curve_1_selection
+</select>
+<label>температура улицы T1</label>
+<select name="t1">
+$outside_temp_1_selection
+</select>
+<label>кривая 2</label>
+<select name="heatcurve2">
+$heat_curve_2_selection
+</select>
+<label>температура улицы T2 (T2 &gt; T1)</label>
+<select name="t2">
+$outside_temp_2_selection
+</select>
+<label>кривая 3</label>
+<select name="heatcurve3">
+$heat_curve_3_selection
+</select>
+$save_conditions_diag
+<p><input class="button" type="submit" value="сохранить"> <a href="/cgi-bin/webcontrol.cgi?exec=regulator&todo=heatcurveautomation&subaction=editconditions&hcnumber=$this_hcnumber&rnd=$rnd" class="float-right">перечитать настройки</a></p>
+</form>

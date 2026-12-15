@@ -1,0 +1,40 @@
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd#regconfig" $form_pageloader_js>
+<input type='hidden' name="exec" value="settings">
+<input type='hidden' name="todo" value="ebussetregulatorandopts">
+<input type='hidden' name="subaction" value="saveopts">
+$heater_series_selection_html
+<p><input type="checkbox" name="hotwater" value="yes"$hotwater_present>&nbsp;&nbsp;<strong>Доступно приготовление горячей воды</strong><br>
+<small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> установите флажок если в Вашей системе присутствует накопительный водонагреватель (бойлер) косвенного нагрева, подключеннный к теплогенерирующему оборудованию Vaillant и контролируемый им.</small></p>
+<p><input type="checkbox" name="circulation" value="yes"$circulation_present>&nbsp;&nbsp;<strong>Есть управляемая циркуляция ГВС</strong><br>
+<small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> установите флажок если в Вашей системе присутствует циркуляционный насос ГВС, управляемый оборудованием Vaillant. Данный флажок нельзя установить при снятом флажке "Доступно приготовление горячей воды".</small></p>
+<p><input type="checkbox" name="show_700_temp_humidity" value="yes"$show_700_temp_humidity>&nbsp;&nbsp;<strong>Вывести показания VRC700</strong><br>
+<small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> установите флажок если необходимо выводить на страницу "состояние" температуру и влажность помещения, где установлен VRC700 (полезно, если в Вашей системе ни одна зона не имеет привязки).</small></p>
+$zone_limitation_html
+<p style="margin-bottom:1rem"><strong>Отопительные зоны, настроенные на регуляторе</strong></p>
+<p style="margin-top:0">
+<input type="checkbox" name="z1present" value="yes" $z1_present>&nbsp;&nbsp;ЗОНА&nbsp;1 $z1_name<br> 
+<input type="checkbox" name="z2present" value="yes" $z2_present>&nbsp;&nbsp;ЗОНА&nbsp;2 $z2_name<br>
+<input type="checkbox" name="z3present" value="yes" $z3_present>&nbsp;&nbsp;ЗОНА&nbsp;3 $z3_name<br>
+<input type="checkbox" name="z4present" value="yes" $z4_present>&nbsp;&nbsp;ЗОНА&nbsp;4 $z4_name<br>
+<input type="checkbox" name="z5present" value="yes" $z5_present>&nbsp;&nbsp;ЗОНА&nbsp;5 $z5_name<br>
+<input type="checkbox" name="z6present" value="yes" $z6_present>&nbsp;&nbsp;ЗОНА&nbsp;6 $z6_name<br>
+<input type="checkbox" name="z7present" value="yes" $z7_present>&nbsp;&nbsp;ЗОНА&nbsp;7 $z7_name<br>
+<input type="checkbox" name="z8present" value="yes" $z8_present>&nbsp;&nbsp;ЗОНА&nbsp;8 $z8_name<br>
+<input type="checkbox" name="z9present" value="yes" $z9_present>&nbsp;&nbsp;ЗОНА&nbsp;9 $z9_name<br>
+<small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> поставьте флажки для отопительных зон, которые присутствуют в Вашей системе отопления. Если Вы не уверены в выборе - поставьте все флажки, и далее, в процессе работы с программой, отключите зоны, показания которых не читаются или остаются неизменными в течение длительного промежутка времени.</small></p>
+$hc_limitation_html
+<p style="margin-bottom:1rem"><strong>Отопительные контуры, настроенные на регуляторе</strong></p>
+<p style="margin-top:0">
+<input type="checkbox" name="hc1present" value="yes" $hc1_present>&nbsp;&nbsp;КОНТУР&nbsp;1 $hc1_status<br>
+<input type="checkbox" name="hc2present" value="yes" $hc2_present>&nbsp;&nbsp;КОНТУР&nbsp;2 $hc2_status<br>
+<input type="checkbox" name="hc3present" value="yes" $hc3_present>&nbsp;&nbsp;КОНТУР&nbsp;3 $hc3_status<br>
+<input type="checkbox" name="hc4present" value="yes" $hc4_present>&nbsp;&nbsp;КОНТУР&nbsp;4 $hc4_status<br>
+<input type="checkbox" name="hc5present" value="yes" $hc5_present>&nbsp;&nbsp;КОНТУР&nbsp;5 $hc5_status<br>
+<input type="checkbox" name="hc6present" value="yes" $hc6_present>&nbsp;&nbsp;КОНТУР&nbsp;6 $hc6_status<br>
+<input type="checkbox" name="hc7present" value="yes" $hc7_present>&nbsp;&nbsp;КОНТУР&nbsp;7 $hc7_status<br>
+<input type="checkbox" name="hc8present" value="yes" $hc8_present>&nbsp;&nbsp;КОНТУР&nbsp;8 $hc8_status<br>
+<input type="checkbox" name="hc9present" value="yes" $hc9_present>&nbsp;&nbsp;КОНТУР&nbsp;9 $hc9_status<br>
+<small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> поставьте флажки для отопительных контуров, присутствующих в Вашей системе отопления. Если Вы не уверены в выборе - поставьте все флажки, и далее, в процессе работы с программой, отключите контуры, показания которых не читаются или остаются неизменными в течение длительного промежутка времени.</small></p>
+<input class="button" type="submit" value="сохранить">
+</form>
+

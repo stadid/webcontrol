@@ -1,0 +1,32 @@
+<p><small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> для удаления временных окон установите время начала и конца удаляемых окон пустыми (температура может быть любой). Для добавления нового окна предусмотрена специальноя строка с пустым временем начала и конца окна. Временные окна не должны пересекаться!</small></p>
+$err_message
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd" $form_pageloader_js>
+<input type='hidden' name="exec" value="regulator">
+<input type='hidden' name="todo" value="managetimewindows">
+<input type='hidden' name="subaction" value="savetimewindows">
+<input type='hidden' name="day" value="$day_num">
+<input type='hidden' name="zone" value="$zone">
+<table style="margin-bottom:1.2rem">
+  <tbody>
+	<tr>
+		<td style="border-bottom: none">
+		<strong><small>#</small></strong>
+		</td>
+			
+		<td style="border-bottom: none; padding-right:0.3rem; padding-left:0.3rem">
+		<strong><small>НАЧАЛО</small></strong>
+		</td>
+	
+		<td style="border-bottom: none; padding-right:0.3rem; padding-left:0.3rem">
+		<strong><small>КОНЕЦ</small></strong>
+		</td>
+
+		<td  style="border-bottom: none; padding-right:0rem; padding-left:0.3rem">
+		<strong><small>ТЕМПЕРАТУРА</small></strong>
+		</td>
+	</tr>
+$slot_edit_strings_html
+  </tbody>
+</table>
+<input class="button" type="submit" value="сохранить изменения"><a href="/cgi-bin/webcontrol.cgi?exec=regulator&todo=managetimewindows&zone=$zone&day=$day_num&rnd=$rnd" class="float-right" $link_pageloader_js>перечитать окна</a>
+</form>

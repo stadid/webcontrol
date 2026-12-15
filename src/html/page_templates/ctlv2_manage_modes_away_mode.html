@@ -1,0 +1,54 @@
+$activate_away_mode_default_anchor
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd#away" name="awaymodestats" $form_pageloader_js>
+<input type='hidden' name="exec" value="regulator">
+<input type='hidden' name="todo" value="managemodes">
+<input type='hidden' name="subaction" value="disable_away_mode">
+<h4><strong>Режим "отсутствие"</strong></h4>
+<p><small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> в период заданных даты и времени начала и конца режима (включительно) регулятор постоянно поддерживает в выбранных отопительных зонах индивидуально задаваемую для каждой зоны температуру. Приготовление горячей воды и циркуляция выключены. 
+Вентиляция (если установлена) включена и работает на самой низкой ступени. Охлаждение (если доступно) работает согласно соответствующим настройкам.</small></p>
+<h4>Текущее состояние режима "отсутствие"</h4>
+<p style='margin-bottom:1.0rem'><small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> для отмены режима "отсутствие" отметьте галочками те зоны, для которых это необходимо сделать, и затем нажмите кнопку "отменить режим отсутствие".</small></p>
+<p style='margin-bottom:0.5rem; margin-top:0'><input type='checkbox' name='all' value='yes' onclick="javascript:checkall('awaymodestats',this.checked)"  $disable_off_controls>&nbsp;&nbsp;установить / снять все галочки</p>
+<hr style='margin-bottom:2rem; margin-top:1rem'>
+$away_mode_status_strings
+<p style="margin-top:0"><input class="button" type="submit" value='отменить режим "отсутствие"' $disable_off_controls></p>
+</form>
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd#away" name="setawaymode" $form_pageloader_js>
+<input type='hidden' name="exec" value="regulator">
+<input type='hidden' name="todo" value="managemodes">
+<input type='hidden' name="subaction" value="activate_away_mode">
+<h4>Активация режима "отсутствие"</h4>
+<p style="margin-bottom:0rem"><small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> для активации режима "отсутствие" установите дату и время начала и окончания режима, отметьте галочками те зоны, для которых это необходимо сделать, установите желаемые температуры если требуется, и затем нажмите кнопку "активировать режим отсутствие".</small></p>
+<table style="margin-bottom:0.5rem">
+<tbody>
+<tr>
+	<td style="border-bottom: none; width:50%">
+	<strong>Дата начала</strong><br><small>в формате ДД.ММ.ГГГГ</small>
+	<input type="text" name="mode_start_date" value="$reg_date" $disable_on_controls><br>
+	</td>
+
+	<td style="border-bottom: none; width:50%">
+	<strong>Дата окончания</strong><br><small>в формате ДД.ММ.ГГГГ</small>
+	<input type="text" name="mode_end_date" $disable_on_controls>
+	</td>
+</tr>
+
+<tr>
+	<td style="border-bottom: none; width:50%">
+	<strong>Время начала</strong><br><small>в формате ЧЧ:ММ</small>
+	<input type="text" name="mode_start_time" value="$start_reg_time" $disable_on_controls><br>
+	</td>
+
+	<td style="border-bottom: none; width:50%">
+	<strong>Время окончания</strong><br><small>в формате ЧЧ:ММ</small>
+	<input type="text" name="mode_end_time" $disable_on_controls>
+	</td>
+</tr>
+</tbody>
+</table>
+<p style='margin-bottom:0.5rem;'><input type='checkbox' name='all' value='yes' onclick="javascript:checkall('setawaymode',this.checked)"  $disable_on_controls>&nbsp;&nbsp;установить / снять все галочки</p>
+<hr style='margin-bottom:2rem; margin-top:2rem'>
+$away_mode_activate_strings
+$activate_away_mode_error_msg
+<p style="margin-top:0"><input class="button" type="submit" value='активировать режим "отсутствие"' $disable_on_controls></p>
+</form>

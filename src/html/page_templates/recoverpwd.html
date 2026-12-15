@@ -1,0 +1,32 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+
+$html_head_section
+
+<body>
+<div class="container">
+  <div class="row">
+    <div class="column-center">
+	<center><br><br>
+	<h2>Webcontrol</h2>
+	<img src="/i/logo.svg">
+        </center>
+        <h4><br>Восстановление пароля пользователя по умолчанию</h4>
+	<p>$hardware_pwd_recovery_link </p>
+	<p>Пожалуйста введите ниже код для восстановления пароля пользователя по умолчанию.</p>
+	<p class="errtext"><img src='/i/error.svg' height='12' width='12'>&nbsp;&nbsp;<small><strong>ВНИМАНИЕ!</strong><br>Код восстановления пароля меняется каждый раз при смене пароля пользователя по умолчанию! Используйте актуальный код. Полученные ранее коды работать не будут.</small></p> 
+	<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd">
+        <input type='hidden' name="exec" value="recoverpwd">
+        <input type='hidden' name="todo" value="hereisthekey">
+  	<fieldset>
+    	<label for="nameField">Код для восстановления пароля</label>
+    	<input type="text" placeholder="" id="recoverycode" name="recoverycode">
+    	<input class="button" type="submit" value="восстановить пароль">
+        <a href="/cgi-bin/webcontrol.cgi?rnd=$rnd" class="float-right">страница входа</a>
+	</fieldset>
+	</form>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<h4>Редактирование пользователя</h4>
+<p><strong>$edituser_name</strong>$delete_button</p>	
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd#result">
+	<input type='hidden' name="exec" value="settings">
+    <input type='hidden' name="todo" value="users">
+	<input type='hidden' name="subaction" value="edituser">
+	<input type='hidden' name="edituserid" value="$this_edituser_id">
+	<input type='hidden' name="confedit" value="$confvalue">
+	<fieldset>
+    $password_recover_key_html
+    $permissions_seletion_html
+    <p>Размер пароля от $min_pwd_length до $max_pwd_length символов. Допустимы только латинские буквы и цифры. Регистр имеет значение!</p>
+	<label>Задать новый пароль</label>
+    <input type="password" placeholder="" name="newpassword">
+    <label>Введите новый пароль еще раз</label>
+    <input type="password" placeholder="" name="newpasswordcheck">
+    <p $diag_class>$diag_message &nbsp;</p>
+   	<input class="button" type="submit" value="сохранить">
+    <a href="/cgi-bin/webcontrol.cgi?exec=settings&todo=users&rnd=$rnd#userlist" class="float-right" $link_pageloader_js>список пользователей</a>
+	</fieldset>
+</form>
+<p><a name="result"> </a></p>
+
+
+

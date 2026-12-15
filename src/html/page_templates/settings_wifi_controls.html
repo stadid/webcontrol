@@ -1,0 +1,18 @@
+<p><small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> ниже представлен список доступных для подключения Wi-Fi сетей. Для каждой сети отображается имя и условный уровень ее сигнала в процентах. 
+Если подключение к сети уже осуществлено, то данная сеть будет отображаться с пометкой "подключено". В противном случае выберите из списка нужную сеть, введите в соответствующее поле пароль для данной сети и нажмите кнопку "подключится к сети". Для обновления списка сетей выберите ссылку "обновить страницу".</small></p>
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd#result" $form_pageloader_js>
+<input type='hidden' name="exec" value="settings">
+<input type='hidden' name="todo" value="wificonfig">
+<input type='hidden' name="subaction" value="saveparams">
+
+<p><label>доступные Wi-Fi сети</label>
+<select name="wifi_network_bssid">
+$wifi_network_selection_options
+</select>
+<label>пароль для подключения к сети</label>
+<input type="text" value="$wifipwd" placeholder="" name="wifipwd">
+<br><small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> при вводе пароля Wi-Fi сети <strong>не допускаются</strong> русские буквы, а также символы апострофа (`), одинарной (') и двойной кавычки ("), вертикальной черты (|) и больше, меньше (&lt; &gt;). Использование в пароле ряда специальных символов, <strong>может привести к невозможности подключения</strong> к Wi-Fi оборудованию того или иного производителя.</small></p>
+$save_diagnostics
+<a name="result"></a>
+<p><input class="button" type="submit" value="подключиться к сети"><a href="/cgi-bin/webcontrol.cgi?exec=settings&todo=wificonfig&rnd=$rnd" class="float-right" $link_pageloader_js>обновить страницу</a></p>
+</form>

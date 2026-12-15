@@ -1,0 +1,21 @@
+<center><a href="/cgi-bin/webcontrol.cgi?exec=regulator&todo=managetimeprog&zone=$zone&rnd=$rnd" $link_pageloader_js>временные окна и желаемые температуры</a><br></center>
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd" $form_pageloader_js>
+<input type='hidden' name="exec" value="status">
+<input type='hidden' name="todo" value="managezone">
+<input type='hidden' name="subaction" value="setzonemode">
+<input type='hidden' name="zone" value="$zone">
+<p>
+<fieldset>
+<label>режим работы зоны</label>
+<select name="zonemode">
+$zone_mode_options
+</select>
+<fieldset>
+</p>
+
+<p><strong>АВТО</strong><small> - регулятор поддерживает в зоне температуру согласно настроенным временным окнам. В пределах временных окон регулятор поддерживает температуру воздуха "День". Вне временных окон поддерживается температура согласно режиму, настроенному на регуляторе для соответствующего контура в пункте меню [Режим Авто откл.].</small></p> 
+<p><strong>ДЕНЬ</strong><small> - регулятор поддерживает в зоне заданную температуру "День" без учета настроенных временных окон.</small></p>	
+<p><strong>НОЧЬ</strong><small> - регулятор поддерживает в зоне заданную температуру "Ночь" без учета настроенных временных окон.</small></p>	
+<p><strong>ВЫКЛ</strong><small> - отопление для данной зоны отключено, при этом функция защиты от замерзания включена.</small></p>	
+<p style="margin-top:0"><input class="button" type="submit" value="изменить режим"></p>
+</form>

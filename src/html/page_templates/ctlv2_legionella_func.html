@@ -1,0 +1,26 @@
+<hr>
+<h4><strong>Функция защиты от легионелл</strong></h4><a name="legionella"> </a>
+
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd#legionella" $form_pageloader_js>
+<input type='hidden' name="exec" value="status">
+<input type='hidden' name="todo" value="managezone">
+<input type='hidden' name="subaction" value="setlegionellasettings">
+<input type='hidden' name="zone" value="$zone">
+
+<fieldset>
+<label>день недели для выполнения функции</label>
+<select name="legionella_mode">
+$leginonella_mode_selection_html
+</select>
+<label>время выполнения</label>
+<select name="legionella_time">
+$legionella_time_selection_html
+</select>
+</fieldset>
+<p style="margin-top:1.0rem"><input class="button" type="submit" value="изменить"></p>
+</form>
+
+<p><small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> если функция защиты от бактерий легионелл включена, то в заданный день недели (или ежедневно) в установленное время накопитель горячей воды нагревается до температуры более 60°C. 
+Для этого значение заданной температуры накопителя автоматически увеличивается до 70°C (с гистерезисом 5К). Циркуляционный насос ГВС (если управляется оборудованием Vaillant) включается. 
+Работа функции завершается, если датчик температуры накопителя более 60 минут фиксирует температуру свыше 60°C или по истечении 2 часов (во избежание "зависания" функции в случае водоразбора).</small></p>
+<p class="errtext"><small><img src='/i/infoor.svg' style='vertical-align:middle' height='14' width='14'> если включен режим "Планирование дней не дома (отсутствие)", то функция защиты от легионелл не работает. После завершения данного режима, функция будет работать в соответствии с заданным расписанием.</small></p>
