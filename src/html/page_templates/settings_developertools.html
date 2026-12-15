@@ -1,0 +1,39 @@
+<h4 style="margin-bottom:1.2rem">Инструменты разработчика</h4>
+<p>Настоятельно не рекомендуется изменять настройки в данном разделе, если Вы не обладаете необходимыми знаниями, т.к. это может привести к непредвиденным последствиям.<p>
+<h5><strong>Количество дней с момента включения</strong></h5>
+<p><img src='/i/calendar.svg' height='12' width='12'> &nbsp;$uptime_days</p>
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd" onSubmit="if(confirm('$restart_conf_text')){$pageloader_js;}else{return false;}">
+<input type='hidden' name="exec" value="settings">
+<input type='hidden' name="todo" value="developertools">
+<input type='hidden' name="subaction" value="restartpc">
+$restart_diag
+<input class="button$restart_button_class" type="submit" value="$restart_button_text">
+<p style="margin-top:1rem"><small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> перезагрузка производится через <strong>1 минуту</strong> после нажатия на кнопку. В течение этого времени перезагрузку можно отменить.</small></p>
+</form>
+<hr style="margin-bottom: 2rem; margin-top:2rem">
+<h5><strong>MAC-адреса сетевых адаптеров</strong></h5>
+<p>$mac_info</p>
+<hr style="margin-bottom: 2rem; margin-top:2rem">
+<h5><strong>Интервал периодических действий</strong></h5>
+<p><small>Данный параметр определяет с каким интервалом будут запускаться действия, которые необходимо выполнять постоянно: например, проверка ошибок системы, обработка управляющих команд через Telegram и NTFY, а также отправка значений на Narodmon и т.д.</small></p>
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd" $form_pageloader_js>
+<input type='hidden' name="exec" value="settings">
+<input type='hidden' name="todo" value="developertools">
+<input type='hidden' name="subaction" value="changecroninterval">
+<select name="croninterval">
+<option value="5" $five_selected>раз в 5 минут$show_five_selected</option>
+<option value="10" $ten_selected>раз в 10 минут$show_ten_selected</option>
+</select>
+<input class="button" type="submit" value="изменить"> 
+</form>
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd" $form_pageloader_js>
+<input type='hidden' name="exec" value="settings">
+<input type='hidden' name="todo" value="developertools">
+<input type='hidden' name="subaction" value="managessh">
+<input type='hidden' name="ssh_action" value="$ssh_action">
+<hr style="margin-bottom: 2rem; margin-top:2rem">
+<h5><strong>Управление SSH-доступом</strong></h5>
+<p><small>Включение и выключение доступа к системе по протоколу SSH (Secure Shell). <strong>По умолчанию доступ выключен.</strong></small></p>
+$ssh_status
+<p><input class="button$enabled_class" type="submit" value="$ssh_button_text" $ssh_control_disabled><a href="/cgi-bin/webcontrol.cgi?exec=settings&todo=developertools&rnd=$rnd" class="float-right" $link_pageloader_js>обновить страницу</a></p>
+</form>

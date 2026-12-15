@@ -1,0 +1,18 @@
+<h4>Добавление нового пользователя</h4>
+	<p>Размер имени пользователя от $min_username_length до $max_username_length символов. Регистр не имеет значения. Допустимы следующие символы: a-z0-9_</p><p>Размер пароля от $min_pwd_length до $max_pwd_length символов. Допустимы только латинские буквы и цифры. Регистр имеет значение!</p>
+	<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd#userlist">
+        <input type='hidden' name="exec" value="settings">
+        <input type='hidden' name="todo" value="users">
+		<input type='hidden' name="subaction" value="adduser">
+	<fieldset>
+    	<label for="nameField">Имя пользователя</label>
+    	<input type="text" placeholder="" id="uname" name="newusername">
+    	<label for="nameField">Пароль</label>
+    	<input type="password" placeholder="" id="pwd" name="newpassword">
+    	<label for="pwd">Введите пароль еще раз</label>
+    	<input type="password" placeholder="" id="pwdchk" name="newpasswordcheck">
+        <p class="errtext">$err_message </p>
+    	<input class="button" type="submit" value="добавить">
+        <a href="/cgi-bin/webcontrol.cgi?exec=settings&todo=users&rnd=$rnd#userlist" class="float-right">список пользователей</a>
+	</fieldset>
+	</form>

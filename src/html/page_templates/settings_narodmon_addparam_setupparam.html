@@ -1,0 +1,33 @@
+<input type='hidden' name="paramtoadd" value="$circuitname;$paramname">
+<h5><strong>$show_paramname</strong></h5>
+<p><small><strong>[–]</strong> - регул€тор<br>
+<strong>[“]</strong> - теплогенератор</small></p>
+<p><a href="/cgi-bin/webcontrol.cgi?exec=settings&todo=narodmoncfg&subaction=add_param&selectparam=$paramtoadd_uri&rnd=$rnd">выбрать другой параметр</a></p>
+<p><label>значение параметра (необработанное)</label>
+<span class="blacktext">$param_value</span></p>
+
+<p><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'><small> если значение параметра пустое, это может указывать на ошибку конфигурации/чтени€. Ќекоторые параметры содержат сразу несколько значений, разделенных знаком "<strong>;</strong>". ¬ этом случае, в выпадающем списке можно выбрать требуемое значение дл€ передачи на Narodmon. ѕри этом, слева от значени€ в квадратных скобках указываетс€ позици€ значени€.</small></p>
+
+<label>выберите значение параметра</label>
+<select name="value_position">
+$component_position_selection_html</select>
+
+<label>обработка значени€ параметра</label>
+<select name="prc_function_number">
+$prc_function_seection_html</select>
+
+<label class="oktext">значение (как будет передано)</label>
+<span class="blacktext">$narodmon_param_value_prc</span><br><br>
+
+<p><input class="button" type="submit" value="обновить значени€"></p>
+
+<p><small><strong>ѕосле того, как необходимые настройки сделаны, необходимо заполнить пол€ ниже и добавить параметр в список на отправку, нажав кнопку "добавить параметр".</strong></small></p>
+<p><label>им€ датчика на Narodmon</label>
+<input type="text" value="$sensor_name" name="sensor_name" maxlength="$max_sensor_name_length"><br>
+<img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'><small> допустимы только латинские буквы и цифры. Ѕуквы будут автоматически переведены в верхний регистр. ћаксимальный размер $max_sensor_name_length символов.</small></p>
+
+<p><label>комментарий дл€ датчика на Narodmon</label>
+<input type="text" value="$sensor_comment" name="sensor_comment" maxlength="$max_sensor_comment_length"><br>
+<img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'><small> кавычки и знаки &lt; &gt; не допускаютс€ и будут автоматически удалены, максимальный размер $max_sensor_comment_length символов.</small></p>
+$add_diag
+<p><input class="button" type="submit" name="start_param_adding" value="добавить параметр"><a name="result"></a></p>

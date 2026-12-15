@@ -1,0 +1,33 @@
+<center>
+<h4 style="margin-bottom:0.0rem">Контур $this_hc_number</h4>
+<p style="margin-top:0.0rem; margin-bottom:0.0rem"><small>$hc_type_name</small></p>
+<strong>$hc_status</strong><br>
+</center>
+<table style="margin-bottom: 0; margin-top:0;">
+<tbody>
+	<tr>
+	<td style="border-bottom: none; width:25%"><center>
+	<small>насос<br>
+	<img src="/i/pump.svg" width="40" height="40"><br>
+	<strong>$hc_pump_status</strong></small>
+	</center>
+	</td>
+	
+	<td style="border-bottom: none; width:50%"><center><small>текущая температура</small>
+	<h3 style="margin-bottom: 0; margin-top:0"><strong>$flow_temp<sup>o</sup>C</strong> <img src="/i/thermo.svg" width="19" height="19"></h3>
+	<small>расчетная<strong>&nbsp;$flow_temp_desired<sup>o</sup>C </strong></small><br>
+	</center>
+	</td>
+
+	<td style="border-bottom: none; width:25%"><center>
+	<small>смеситель<br>
+	<img src="/i/mixer.svg" width="40" height="40"><br>
+	<strong>$hc_mixer_status</strong></small>
+	</center>
+	</td>
+	
+	</tr>
+ </tbody>
+</table>
+$other_hc_params_html
+<hr style="margin-bottom: 2rem; margin-top:2rem">

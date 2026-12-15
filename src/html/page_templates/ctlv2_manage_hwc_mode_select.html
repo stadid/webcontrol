@@ -1,0 +1,19 @@
+<center><a href="/cgi-bin/webcontrol.cgi?exec=regulator&todo=managetimeprog&zone=hwc&rnd=$rnd" $link_pageloader_js>временные окна и желаема€ температура √¬—</a><br></center>
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd" $form_pageloader_js>
+<input type='hidden' name="exec" value="status">
+<input type='hidden' name="todo" value="managezone">
+<input type='hidden' name="subaction" value="setzonemode">
+<input type='hidden' name="zone" value="hwc">
+<p>
+<fieldset>
+<label>режим приготовлени€ гор€чей воды</label>
+<select name="zonemode">
+$zone_mode_options
+</select>
+<fieldset>
+</p>
+<p><strong>–ег.по врем.</strong><small> - в этом режиме внутри заданных временных окон поддерживаетс€ настроенна€ температура гор€чей воды. ¬не заданных окон приготовление гор€чей воды отключено.</small></p> 
+<p><strong>¬ручную</strong><small> - регул€тор посто€нно поддерживает заданную температуру гор€чей воды без учета настроенных временных окон приготовлени€ гор€чей воды.</small></p>	
+<p><strong>¬ыкл</strong><small> - приготовление гор€чей воды отключено, при этом функци€ защиты от замерзани€ включена.</small></p>	
+<p style="margin-top:0"><input class="button" type="submit" value="изменить режим"></p>
+</form>

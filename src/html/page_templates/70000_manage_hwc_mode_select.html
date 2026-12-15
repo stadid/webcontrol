@@ -1,0 +1,31 @@
+<center><a href="/cgi-bin/webcontrol.cgi?exec=regulator&todo=managetimeprog&zone=hwc&rnd=$rnd" $link_pageloader_js>временные окна и желаема€ температура √¬—</a><br></center>
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd" $form_pageloader_js>
+<input type='hidden' name="exec" value="status">
+<input type='hidden' name="todo" value="managezone">
+<input type='hidden' name="subaction" value="setzonemode">
+<input type='hidden' name="zone" value="hwc">
+<p>
+<fieldset>
+<label>режим приготовлени€ гор€чей воды</label>
+<select name="zonemode">
+$zone_mode_options
+</select>
+<fieldset>
+</p>
+<p><strong>ј¬“ќ</strong><small> - в этом режиме внутри заданных временных окон поддерживаетс€ настроенна€ температура гор€чей воды. ¬не заданных окон приготовление гор€чей воды отключено.</small></p> 
+<p><strong>¬ Ћ</strong><small> - (в регул€торе этот режим называетс€ <strong>"ƒ≈Ќ№"</strong>) регул€тор посто€нно поддерживает заданную температуру гор€чей воды без учета настроенных временных окон приготовлени€ гор€чей воды.</small></p>	
+<p><strong>¬џ Ћ</strong><small> - приготовление гор€чей воды отключено, при этом функци€ защиты от замерзани€ включена.</small></p>	
+<p style="margin-top:0"><input class="button" type="submit" value="изменить режим"></p>
+</form>
+
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd" $form_pageloader_js>
+<input type='hidden' name="exec" value="status">
+<input type='hidden' name="todo" value="managezone">
+<input type='hidden' name="subaction" value="cylinderboost">
+<input type='hidden' name="zone" value="hwc">
+<h4><strong>1x загрузка накопител€</strong></h4>
+<p><small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> если приготовление гор€чей воды выключено или требуетс€ гор€ча€ вода вне настроенных временных окон, включение данного режима позвол€ет однократно нагреть воду в накопителе до настроенной температуры. 
+–ежим действет в течение 1 часа (если ¬ы не отключите его раньше), а затем отключаетс€.</small></p>
+<p class="errtext"><small><img src='/i/infoor.svg' style='vertical-align:middle' height='14' width='14'> включенный режим будет производить нагрев, только при услови€х указанных выше, в противном случае при включенении режима никаких действии не производитс€.</small></p>
+<input class="button" type="submit" value="1х загрузка накопител€">
+</form>

@@ -1,0 +1,11 @@
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd" $form_pageloader_js>
+<input type='hidden' name="exec" value="status">
+<input type='hidden' name="todo" value="managezone">
+<input type='hidden' name="subaction" value="cylinderboost">
+<input type='hidden' name="zone" value="hwc">
+<h4><strong>Разовый нагрев ГВС</strong></h4>
+<p><small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> если приготовление горячей воды выключено или требуется горячая вода вне настроенных временных окон, включение данного режима позволяет однократно нагреть воду в накопителе до настроенной температуры. 
+Режим действет в течение 1 часа (если Вы не отключите его раньше), а затем отключается.</small></p>
+<p class="errtext"><small><img src='/i/infoor.svg' style='vertical-align:middle' height='14' width='14'> включенный режим будет производить нагрев, только при условиях указанных выше, в противном случае при включенении режима никаких действии не производится.</small></p>
+<input class="button" type="submit" value="разовый нагрев ГВС">
+</form>

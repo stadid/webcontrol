@@ -1,0 +1,28 @@
+<h4>Настройка действия, выполняемого при срабатывании внешнего контакта</h4>
+<table style="margin-bottom:1rem; margin-top:0rem">
+<tr>
+<td class="hcdatatable" style="border-bottom: none; width:10%; padding: 0rem 0rem;"><center>вход</center></td>
+<td class="hcdatatable" style="border-bottom: none; width:10%; padding: 0rem 0rem;">&nbsp;</td>
+<td class="hcdatatable" style="border-bottom: none; width:80%; padding: 0rem 0rem;">действие (<a href="/cgi-bin/webcontrol.cgi?exec=settings&todo=extcontactmgmnt&subaction=description&rnd=$rnd#$funcid_received">описание</a>)</td>
+</tr>
+<tr>
+<td style="border-bottom: none;padding: 0rem 0rem;"><strong><center>$input_received</center></strong></td>
+<td style="border-bottom: none; padding: 0rem 0rem;">&nbsp;</td>
+<td style="border-bottom: none; padding: 0rem 0rem;"><strong>$show_action_name</strong></td>
+</tr>
+</table>
+<p><a href="/cgi-bin/webcontrol.cgi?exec=settings&todo=extcontactmgmnt&subaction=edit_action&input=$input_received&funcid=$funcid_received&deleteaction=1&rnd=$rnd" class="errtext"  onClick="JavaScript:if(confirm('Отменить назначение действия?')){return true;}else{return false;}">отменить назначение действия</a></p>
+$on_off_status
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd#result">
+<input type='hidden' name="exec" value="settings">
+<input type='hidden' name="todo" value="extcontactmgmnt">
+<input type='hidden' name="subaction" value="edit_action">
+<input type='hidden' name="input" value="$input_received"> 
+<input type='hidden' name="funcid" value="$funcid_received">
+<input type='hidden' name="on_off_action" value="$on_off_action">
+$on_off_button_html
+</form>
+<hr style="margin-bottom: 2.8rem; margin-top:0rem">
+$func_html
+<hr style="margin-bottom: 2.8rem; margin-top:0rem">
+<p><a href="/cgi-bin/webcontrol.cgi?exec=settings&todo=extcontactmgmnt&rnd=$rnd">вернуться к настройкам входов</a></p>

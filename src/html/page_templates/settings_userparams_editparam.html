@@ -1,0 +1,22 @@
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd#result">
+<input type='hidden' name="exec" value="settings">
+<input type='hidden' name="todo" value="userparamscfg">
+<input type='hidden' name="subaction" value="updateparam">
+<input type='hidden' name="editparam" value="$this_paramid">
+<h4 style="margin-bottom:1.2rem">Редактирование параметра</h4>
+<h4>$this_paramname</h4>
+$this_comment
+<p><a href="/cgi-bin/webcontrol.cgi?exec=settings&todo=userparamscfg&deleteparam=$this_paramid&rnd=$rnd" class="errtext" onClick="JavaScript:if(confirm('Удалить параметр?')){return true;}else{return false;}">удалить параметр</a></p>
+
+<p><label>введите отображаемое название параметра</label>
+<input type="text" value="$this_translation" placeholder="" name="translation" maxlength="$max_user_param_name_length"><br>
+<small>кавычки и знаки &lt; &gt; не допускаются и будут автоматически удалены,  название параметра не более $max_user_param_name_length символов</small></p>
+<label>положение параметра на странице</label>
+<select name="paramposition">
+<option value="">не менять (текущая позиция: $this_position  из $show_usrparamscnt)</option>
+<option value="moveup">поднять вверх</option>
+<option value="movedown">опустить вниз</option>
+</select>
+<p><small>при смене позиции, парметр находящийся на желаемой позиции, поменяется местами с текущим</small></p>
+<p><input class="button" type="submit" value="сохранить изменения"><a href="/cgi-bin/webcontrol.cgi?exec=settings&todo=userparamscfg&rnd=$rnd" class="float-right">список параметров</a></p>
+</form>

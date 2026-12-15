@@ -1,0 +1,20 @@
+{
+  "name": "Webcontrol",
+  "short_name": "Webcontrol",
+  "icons": [
+    {
+      "src": "i/android-chrome-192x192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "i/android-chrome-512x512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "index.html",
+  "background_color": "#f4f5f6",
+  "theme_color": "#f4f5f6",
+  "display": "standalone"
+}

@@ -1,0 +1,31 @@
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd" $form_pageloader_js>
+<input type='hidden' name="exec" value="settings">
+<input type='hidden' name="todo" value="smsnotify">
+<input type='hidden' name="subaction" value="saveapikey">
+<h4>Настройка отправки SMS сообщений при возникновении аварийных ситуаций</h4>
+<p>Если требуется получать уведомления в виде SMS при возникновении аварийных ситуаций, необходимо зарегистрироваться на сервисе <a href="https://smspilot.ru/?r=44063" target="_new">smspilot.ru</a>, произвести необходимые настройки согласно <a href="/documentation/SMSPILOT_setup.pdf">инструкции</a>, после чего вставить полученный API-ключ в поле ниже и нажать "сохранить".</p>
+<p><small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> для удаления API-ключа очистите поле ввода ключа и нажмите "сохранить". Размер API-ключа составляет 64 символа. API-ключ не сохраняется если имеет неправильный формат или не опознается сервисом smspilot.ru.</small></p><label>API-ключ сервиса smspilot.ru</label>
+<input type="text" name="api_key" value="$api_key">
+$api_key_err_message
+<p><input class="button" type="submit" value="сохранить"><a href="/cgi-bin/webcontrol.cgi?exec=settings&todo=smsnotify&rnd=$rnd" class="float-right">обновить страницу</a></p>
+<hr style="margin-bottom: 2rem; margin-top:0rem">
+<h5><strong>Текущий баланс:</strong>&nbsp;&nbsp; $sms_balance</h5>
+<p><small><img src='/i/info.svg' style='vertical-align:middle' height='14' width='14'> можно настроить <strong>не более двух номеров</strong>, на которые будут отправляться SMS. Чтобы удалить номер очистите соответствующее поле ввода и нажмите "сохранить изменения". 
+Номер вводится в формате <strong>7XXXXXXXXXX</strong></small></p>
+</form>
+<form method="post" action="/cgi-bin/webcontrol.cgi?rnd=$rnd#result" $form_pageloader_js>
+<input type='hidden' name="exec" value="settings">
+<input type='hidden' name="todo" value="smsnotify">
+<input type='hidden' name="subaction" value="updatesettings">
+<p>
+<input type="checkbox" name="sms_phone1_enabled" value="yes" $sms_phone1_enabled $disable_controls>&nbsp;&nbsp;<strong>отправлять SMS на номер (1)</strong><br>
+<input type="text" name="sms_phone1" value="$sms_phone1" $disable_controls><br>
+$phone1_smsprice
+<br>
+<input type="checkbox" name="sms_phone2_enabled" value="yes" $sms_phone2_enabled $disable_controls>&nbsp;&nbsp;<strong>отправлять SMS на номер (2)</strong><br>
+<input type="text" name="sms_phone2" value="$sms_phone2" $disable_controls><br>
+$phone2_smsprice
+</p><a name="result"></a>
+$err_message
+<p><input class="button" type="submit" value="сохранить изменения" $disable_controls></p>
+</form>

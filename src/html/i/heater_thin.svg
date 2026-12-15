@@ -1,0 +1,11 @@
+<svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" data-name="Layer 1">
+
+ <g>
+  <title>Layer 1</title>
+  <rect id="svg_1" stroke-miterlimit="10" stroke="#555555" fill="none" height="17.25" width="13.42" y="1.46" x="5.29" class="cls-1"/>
+  <line id="svg_2" stroke-miterlimit="10" stroke="#555555" fill="none" y2="14.87" x2="18.71" y1="14.87" x1="5.29" class="cls-1"/>
+  <path id="svg_3" stroke-miterlimit="10" stroke="#555555" fill="none" d="m13.92,9.13a1.92,1.92 0 0 1 -3.84,0c0,-1.92 1.92,-3.84 1.92,-3.84s1.92,1.92 1.92,3.84z" class="cls-1"/>
+  <path id="svg_4" stroke-miterlimit="10" stroke="#555555" fill="none" d="m9.13,18.71l0,1.91a1.92,1.92 0 0 1 -1.92,1.92l-6.71,0" class="cls-1"/>
+  <path id="svg_5" stroke-width="NaN" stroke-miterlimit="10" stroke="#555555" fill="none" d="m14.87,18.71l0,1.91a1.93,1.93 0 0 0 1.92,1.92l6.71,0" class="cls-1"/>
+ </g>
+</svg>
