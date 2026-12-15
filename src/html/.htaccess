@@ -1,4 +1,0 @@
-Options -Indexes +Includes
-Errordocument 403 /403.shtml
-Errordocument 404 /404.shtml
-#Redirect permanent /index.html /cgi-bin/webcontrol.cgi
